@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "CCSU LLB 1st Semester — Constitutional Law of India-I",
+  "short_name": "Constitution Law",
+  "description": "Constitutional law study notes, exam questions, case laws, and revision tools for CCSU LL.B. Semester 1.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#162e51",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
