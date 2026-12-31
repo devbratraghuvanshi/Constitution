@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="handbook">
+  <title>CCSU LLB 1st Semester — Constitutional Law of India-I</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-bg: #cce2d8;
+      --warning: #b58800;
+      --focus: #162e51;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+      --backdrop-scrim: rgba(11, 12, 12, 0.55);
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus treatment */
+    button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    button, input, select { font-family: inherit; }
+
+    /* Top Academic Header */
+    .site-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--outline);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .brand-sub {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font: 600 0.9375rem/1.2 var(--font-label);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { opacity: 0.94; }
+    .btn:active { transform: translateY(2px); box-shadow: none; }
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn--secondary:hover { background: var(--surface-container); }
+    .btn--icon {
+      padding: var(--space-xs) var(--space-sm);
+      min-width: 44px;
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+      box-shadow: none;
+    }
+
+    /* Main Workspace Layout */
+    .app-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 0;
+      min-height: calc(100vh - 80px);
+    }
+    .app-shell.sidebar-collapsed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .app-shell.sidebar-collapsed .sidebar {
+      display: none;
+    }
+
+    /* Sidebar / Drawer */
+    .sidebar {
+      border-right: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--outline);
+      padding-bottom: var(--space-sm);
+    }
+    .sidebar-heading {
+      margin: 0;
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .mobile-only-close { display: none; }
+
+    .progress-summary {
+      border-left: var(--inset-rule);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      margin-top: var(--space-xs);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .nav-group-label {
+      margin: var(--space-xs) 0;
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nav-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-left: 4px solid transparent;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .nav-btn:hover {
+      background: var(--surface-container);
+    }
+    .nav-btn.active {
+      background: var(--background);
+      border-left-color: var(--primary);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .nav-meta {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-chip {
+      min-height: 36px;
+      padding: 4px 10px;
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Main Reading Area */
+    .main-reading {
+      padding: var(--space-lg) var(--space-xl);
+      min-width: 0;
+    }
+    .reading-container {
+      max-width: 72ch;
+      margin: 0;
+    }
+
+    /* Index Header Row inside Reading Area */
+    .section-index-bar {
+      border-top: 2px solid var(--outline);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-xs) 0;
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+    }
+    .tag--done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag--p1 { background: var(--primary); color: var(--on-primary); }
+    .tag--p2 { background: var(--primary-container); color: var(--on-primary-container); }
+    .tag--p3 { background: var(--surface-container); color: var(--on-surface); }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.8125rem;
+      flex-shrink: 0;
+    }
+
+    h1.doc-title {
+      margin: 0 0 var(--space-sm) 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+    }
+    .doc-lede {
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+    }
+
+    h2.section-h2 {
+      margin: var(--space-xl) 0 var(--space-sm) 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.18;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    h3.section-h3 {
+      margin: var(--space-lg) 0 var(--space-xs) 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+
+    .inset-callout {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .inset-callout--warn {
+      border-left-color: var(--error);
+    }
+    .inset-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Action Bar for Topic */
+    .topic-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Collapsible Headings (<details>) */
+    details.note-block {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      margin: var(--space-sm) 0;
+    }
+    details.note-block + details.note-block {
+      border-top: 0;
+      margin-top: 0;
+    }
+    details.note-block summary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xs);
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+    details.note-block summary::-webkit-details-marker { display: none; }
+    details.note-block summary::after {
+      content: '+ Expand';
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+    details.note-block[open] summary::after {
+      content: '− Collapse';
+    }
+    .note-body {
+      padding: 0 var(--space-xs) var(--space-md) var(--space-xs);
+    }
+
+    /* Lists & Tables */
+    ul.clean-list, ol.clean-list {
+      padding-left: 1.35rem;
+      margin: var(--space-sm) 0;
+    }
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: var(--space-xs);
+    }
+    .list-row {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+    }
+    .list-row-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      font: inherit;
+      font-weight: 700;
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .list-row-btn:hover { text-decoration-thickness: 3px; }
+
+    .academic-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-md) 0;
+      font-size: 0.9375rem;
+    }
+    .academic-table th {
+      text-align: left;
+      font-weight: 700;
+      border-bottom: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-xs);
+    }
+    .academic-table td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-xs);
+      vertical-align: top;
+    }
+
+    /* Search Form */
+    .search-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .search-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .search-row {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: end;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .select-input {
+      min-height: 44px;
+      padding: 8px 32px 8px 12px;
+      font-size: 0.9375rem;
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+    }
+
+    /* Prev / Next Navigation Footer */
+    .topic-pager {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-md);
+      border-top: 2px solid var(--outline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Mobile Drawer Overlay */
+    .drawer-scrim {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      z-index: 90;
+    }
+    .drawer-scrim.open { display: block; }
+
+    @media (max-width: 900px) {
+      .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(320px, 86vw);
+        z-index: 100;
+        overflow-y: auto;
+        transform: translateX(-105%);
+        transition: transform var(--dur-short) var(--ease-out);
+        border-right: 2px solid var(--outline);
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+        display: flex;
+      }
+      .mobile-only-close { display: inline-flex; }
+      .main-reading {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .main-reading {
+        padding: var(--space-md) var(--space-sm);
+      }
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-actions {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button type="button" class="btn btn--secondary btn--icon" id="menu-toggle-btn" onclick="toggleSidebar()" aria-label="Toggle navigation menu" aria-expanded="true">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span>Menu</span>
+        </button>
+        <div>
+          <span class="brand-sub">CCSU LL.B. 1st Sem · BL/K-1002</span>
+          <h1 class="brand-title">Constitutional Law of India-I</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn--secondary" onclick="openView('top10')">Top 10 Questions</button>
+        <button type="button" class="btn btn--secondary" onclick="openView('search')">Search</button>
+        <button type="button" class="btn btn--secondary" onclick="openView('bookmarks')" id="hdr-bookmarks-btn">Saved (<span id="hdr-bm-count">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-scrim" id="drawer-scrim" onclick="closeMobileDrawer()"></div>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Study Menu">
+      <div class="sidebar-header">
+        <h2 class="sidebar-heading">Study Navigator</h2>
+        <button type="button" class="btn btn--secondary btn--icon mobile-only-close" onclick="closeMobileDrawer()" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="progress-summary">
+        <div><strong>Reading Progress:</strong> <span id="progress-text">0 / 25 topics</span></div>
+        <div class="progress-bar-track"><div class="progress-bar-fill" id="progress-bar-fill"></div></div>
+        <div id="last-read-hint" style="margin-top: 6px; font-size: 0.78rem; color: var(--on-surface-variant);"></div>
+      </div>
+
+      <div>
+        <div class="nav-group-label">Exam Sections</div>
+        <ul class="nav-list">
+          <li><button type="button" class="nav-btn" data-nav="top10" onclick="openView('top10')"><span>Top 10 Important Questions</span><span class="nav-meta">10</span></button></li>
+          <li><button type="button" class="nav-btn" data-nav="q4" onclick="openView('q4')"><span>4-Mark Questions (100–150w)</span><span class="nav-meta">11</span></button></li>
+          <li><button type="button" class="nav-btn" data-nav="q10" onclick="openView('q10')"><span>10-Mark Questions (250–400w)</span><span class="nav-meta">8</span></button></li>
+          <li><button type="button" class="nav-btn" data-nav="q20" onclick="openView('q20')"><span>20-Mark Questions (600–900w)</span><span class="nav-meta">6</span></button></li>
+          <li><button type="button" class="nav-btn" data-nav="cases" onclick="openView('cases')"><span>Important Case Laws</span><span class="nav-meta">15</span></button></li>
+          <li><button type="button" class="nav-btn" data-nav="revision" onclick="openView('revision')"><span>Quick Revision Notes</span><span class="nav-meta">All</span></button></li>
+          <li><button type="button" class="nav-btn" data-nav="bookmarks" onclick="openView('bookmarks')"><span>Bookmarks &amp; Progress</span><span class="nav-meta" id="nav-bm-count">0</span></button></li>
+          <li><button type="button" class="nav-btn" data-nav="search" onclick="openView('search')"><span>Global Search</span><span class="nav-meta">Find</span></button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nav-group-label">Syllabus Topics by Priority</div>
+        <div class="filter-row" role="group" aria-label="Filter topics by priority">
+          <button type="button" class="filter-chip active" data-prio="all" onclick="setPriorityFilter('all')">All (25)</button>
+          <button type="button" class="filter-chip" data-prio="1" onclick="setPriorityFilter('1')">P1 (7)</button>
+          <button type="button" class="filter-chip" data-prio="2" onclick="setPriorityFilter('2')">P2 (8)</button>
+          <button type="button" class="filter-chip" data-prio="3" onclick="setPriorityFilter('3')">P3 (10)</button>
+        </div>
+        <ul class="nav-list" id="topic-nav-list" style="margin-top: var(--space-sm);"></ul>
+      </div>
+    </aside>
+
+    <main class="main-reading" id="main-reading">
+      <div class="reading-container" id="reading-container"></div>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA: TOP 10 IMPORTANT QUESTIONS
+    // =========================================================================
+    const TOP_10_QUESTIONS = [
+      {
+        id: 1,
+        title: `Is the Indian Constitution Federal, Unitary or Quasi-Federal? Discuss.`,
+        articles: `Articles 1, 3, 155, 200, 245–254, 249, 352, 356, 360, Seventh Schedule`,
+        answer: `<p><strong>Introduction:</strong> Constitutional jurists classify Constitutions into unitary (powers centralised in one government) and federal (division of powers between Centre and States, each co-ordinate and independent within its sphere, as defined by Prof. K.C. Wheare). India presents a distinctive blend of federal structure with strong centralising features.</p>
+        <p><strong>Federal Features Present in India:</strong> (1) <em>Dual Polity</em> — Union and State governments with independent spheres; (2) <em>Distribution of Powers</em> — Seventh Schedule divides subjects into Union List, State List, and Concurrent List; (3) <em>Written &amp; Supreme Constitution</em> — binding on both Centre and States; (4) <em>Rigidity</em> — federal provisions require special majority plus ratification by half the States under Art. 368(2); (5) <em>Independent Judiciary</em> — Supreme Court resolves Centre-State disputes under Art. 131.</p>
+        <p><strong>Unitary / Centralising Features:</strong> (1) Appointment of Governors by the President (Arts. 155–156) and reservation of Bills (Art. 200); (2) Parliament's power to legislate on State List in national interest via 2/3rd Rajya Sabha resolution (Art. 249); (3) Power to form new States or alter boundaries unilaterally (Art. 3); (4) Emergency provisions (Arts. 352, 356, 360) which convert the federal system into a virtually unitary one; (5) Single citizenship and unified judiciary.</p>
+        <p><strong>Judicial &amp; Scholarly View:</strong> Prof. K.C. Wheare termed India <em>"quasi-federal"</em> (a unitary state with subsidiary federal features), while Ivor Jennings called it a federation with a strong centralising tendency. However, Dr. B.R. Ambedkar maintained in the Constituent Assembly that despite overriding Central powers during emergencies, the Constitution is fundamentally federal in normal times. In <em>S.R. Bommai v. Union of India (1994)</em>, a 9-judge Bench held that <strong>federalism is part of the Basic Structure</strong> of the Constitution and States have independent constitutional existence.</p>
+        <p><strong>Conclusion:</strong> The Indian Constitution is neither purely unitary nor strictly federal like the USA; it is a <em>co-operative, asymmetrical federalism</em> designed to preserve national unity while respecting regional autonomy.</p>`
+      },
+      {
+        id: 2,
+        title: `Explain the Preamble and the significance of the 42nd Amendment.`,
+        articles: `Preamble, Article 368`,
+        answer: `<p><strong>Meaning &amp; Source:</strong> A Preamble is an introductory statement setting out the philosophy, source of authority, and objectives of a Constitution. Based on Jawaharlal Nehru's Objectives Resolution (adopted 22 Jan 1947), the Preamble begins with <em>"We, the People of India"</em>, establishing popular sovereignty, and ends with the adoption date: <strong>26 November 1949</strong>.</p>
+        <p><strong>Core Components:</strong> It declares India to be a <strong>Sovereign, Socialist, Secular, Democratic Republic</strong> and commits to securing <strong>Justice</strong> (social, economic, political), <strong>Liberty</strong> (thought, expression, belief, faith, worship), <strong>Equality</strong> (status and opportunity), and <strong>Fraternity</strong> (assuring dignity of the individual and unity and integrity of the Nation).</p>
+        <p><strong>Is the Preamble Part of the Constitution &amp; Amendable?</strong> In <em>In re Berubari Union (1960)</em>, the Supreme Court held the Preamble is the key to open the minds of the makers, but not part of the Constitution. This was overruled in <em>Kesavananda Bharati v. State of Kerala (1973)</em>, where a 13-judge Bench held that the Preamble <strong>is an integral part of the Constitution</strong>, aids interpretation when provisions are ambiguous, and can be amended under Art. 368 without altering its Basic Structure. Reaffirmed in <em>Union Govt. v. LIC of India (1995)</em> (though not directly enforceable in court).</p>
+        <p><strong>Significance of the 42nd Amendment Act, 1976:</strong> Amended the Preamble for the first and only time, inserting three terms: (1) <strong>Socialist</strong> (democratic socialism and mixed economy for distributive justice); (2) <strong>Secular</strong> (equal respect and protection to all religions by the State); and (3) <strong>Integrity</strong> (changing "unity of the Nation" to "unity and integrity of the Nation" to counter secessionist tendencies).</p>`
+      },
+      {
+        id: 3,
+        title: `Explain the expanding scope of Article 21 – Right to Life and Personal Liberty.`,
+        articles: `Article 21, Articles 14 &amp; 19 (Golden Triangle)`,
+        answer: `<p><strong>Text:</strong> Article 21 reads: <em>"No person shall be deprived of his life or personal liberty except according to procedure established by law."</em> It is available to both citizens and non-citizens and cannot be suspended even during a National Emergency (44th Amendment).</p>
+        <p><strong>Shift from Gopalan to Maneka Gandhi:</strong> In <em>A.K. Gopalan v. State of Madras (1950)</em>, the Supreme Court took a narrow textual view, holding that "procedure established by law" meant any validly enacted law, and Art. 21 operated in isolation from Arts. 14 and 19. In <em>Maneka Gandhi v. Union of India (1978)</em>, a 7-judge Bench overruled <em>Gopalan</em> and propounded the <strong>Golden Triangle doctrine</strong> (interlinking Arts. 14, 19, and 21). It held that the "procedure" under Art. 21 must be <strong>fair, just, and reasonable</strong>—not arbitrary, fanciful, or oppressive—effectively importing American substantive due process.</p>
+        <p><strong>Expanded Dimensions through Judicial Interpretation:</strong> (1) <em>Right to Live with Human Dignity:</em> <em>Francis Coralie Mullin v. UT of Delhi (1981)</em> held life is more than mere animal existence; (2) <em>Right to Livelihood &amp; Shelter:</em> <em>Olga Tellis v. BMC (1985)</em>; (3) <em>Right to Privacy:</em> <em>K.S. Puttaswamy v. Union of India (2017)</em> (9-judge Bench); (4) <em>Safe Workplace:</em> <em>Vishaka v. State of Rajasthan (1997)</em>; (5) <em>Right to Die with Dignity (Passive Euthanasia):</em> <em>Aruna Shanbaug (2011)</em> and <em>Common Cause (2018)</em>; (6) <em>LGBTQ+ Dignity:</em> <em>Navtej Singh Johar (2018)</em>; (7) <em>Clean Environment, Speedy Trial, Free Legal Aid, and Education (Art. 21A)</em>.</p>`
+      },
+      {
+        id: 4,
+        title: `Discuss Freedom of Speech and Expression under Article 19(1)(a) and its restrictions.`,
+        articles: `Article 19(1)(a), Article 19(2)`,
+        answer: `<p><strong>Scope of Article 19(1)(a):</strong> Available exclusively to citizens, it guarantees the right to express opinions and beliefs freely by word of mouth, writing, printing, pictures, or electronic/digital media. It enables informed citizenry, dissent, and democratic accountability.</p>
+        <p><strong>Implicit Facets Recognized by Courts:</strong> (1) <em>Freedom of the Press:</em> <em>Romesh Thappar v. State of Madras (1950)</em> (essential to democracy), <em>Brij Bhushan v. State of Delhi (1950)</em> (no pre-censorship), <em>Bennett Coleman v. Union of India (1972)</em> (circulation &amp; content); (2) <em>Right to Know:</em> <em>State of UP v. Raj Narain (1975)</em> (foundation of RTI Act, 2005); (3) <em>Right to Silence:</em> <em>Bijoe Emmanuel v. State of Kerala (1986)</em>; (4) <em>Right to Reply:</em> <em>LIC v. Manubhai Shah (1992)</em>; (5) <em>Right to Fly National Flag:</em> <em>Union of India v. Naveen Jindal (2004)</em>; (6) <em>Online Free Speech:</em> <em>Shreya Singhal v. Union of India (2015)</em> (struck down Sec. 66A IT Act for vagueness and chilling effect).</p>
+        <p><strong>Reasonable Restrictions under Article 19(2):</strong> The right is not absolute. The State can impose reasonable restrictions by law only on eight exhaustive grounds: (1) Sovereignty and integrity of India; (2) Security of the State; (3) Friendly relations with foreign States; (4) Public order; (5) Decency or morality; (6) Contempt of court; (7) Defamation; (8) Incitement to an offence. Restrictions must satisfy proportionality and proximity (<em>Shreya Singhal</em> distinction between advocacy and incitement).</p>`
+      },
+      {
+        id: 5,
+        title: `Explain the relationship between Fundamental Rights and Directive Principles of State Policy.`,
+        articles: `Part III (Arts. 12–35), Part IV (Arts. 36–51), Article 31C`,
+        answer: `<p><strong>Core Distinction:</strong> Fundamental Rights (Part III) are primarily negative obligations on the State, protecting individual civil/political liberties and are <strong>justiciable</strong> under Art. 32. Directive Principles of State Policy (Part IV) are positive socio-economic guidelines for establishing a welfare state and are <strong>non-justiciable</strong> under Art. 37, though fundamental in governance.</p>
+        <p><strong>Evolution of Judicial Relationship:</strong></p>
+        <ul class="clean-list">
+          <li><strong>Phase 1 — Supremacy of FRs:</strong> In <em>State of Madras v. Champakam Dorairajan (1951)</em>, the SC held that DPSPs must conform to and run subsidiary to Fundamental Rights.</li>
+          <li><strong>Phase 2 — Conflict &amp; Amendments:</strong> In <em>Golaknath v. State of Punjab (1967)</em>, the SC barred Parliament from amending FRs to implement DPSPs. Parliament enacted the 25th Amendment (inserting Art. 31C) and 42nd Amendment giving primacy to all DPSPs over Arts. 14 and 19.</li>
+          <li><strong>Phase 3 — Harmonious Construction &amp; Balance:</strong> In <em>Kesavananda Bharati (1973)</em>, the SC upheld Art. 31C's protection for Arts. 39(b)/(c) but struck down the clause excluding judicial review. Finally, in <em>Minerva Mills v. Union of India (1980)</em>, the Court struck down the 42nd Amendment's blanket primacy to DPSPs, declaring that <strong>FRs and DPSPs are the two wheels of a chariot</strong>; harmony and balance between Parts III and IV is an essential feature of the Basic Structure.</li>
+          <li><strong>Phase 4 — Complementary Reading:</strong> In <em>Unni Krishnan v. State of AP (1993)</em>, the SC held FRs and DPSPs are complementary; DPSPs are used to interpret and expand FRs (e.g., Art. 21A Right to Education).</li>
+        </ul>`
+      },
+      {
+        id: 6,
+        title: `Explain Public Interest Litigation (PIL), its scope and importance.`,
+        articles: `Articles 32 and 226`,
+        answer: `<p><strong>Concept:</strong> Public Interest Litigation (PIL) means litigation filed in a court of law for the protection of public interest, where the petitioner need not have suffered a personal legal injury. Pioneered in India in the late 1970s and 1980s by Justices P.N. Bhagwati and V.R. Krishna Iyer, it transformed constitutional justice from an adversarial tool for the wealthy into an instrument for the marginalised.</p>
+        <p><strong>Relaxation of Locus Standi:</strong> Traditionally, only the aggrieved person could approach the court. In <em>S.P. Gupta v. Union of India (1981)</em>, the SC held that any public-spirited citizen or organization acting bona fide can move the Supreme Court (Art. 32) or High Courts (Art. 226) on behalf of persons unable to approach courts due to poverty, disability, or social disadvantage. Even letters or postcards were treated as writ petitions (epistolary jurisdiction).</p>
+        <p><strong>Scope &amp; Landmark Cases:</strong> PIL covers bonded labour (<em>Bandhua Mukti Morcha v. Union of India, 1984</em>), prisoners' rights (<em>Hussainara Khatoon v. State of Bihar</em> — speedy trial), pavement dwellers (<em>Olga Tellis, 1985</em>), workplace sexual harassment (<em>Vishaka, 1997</em>), and environmental protection (<em>M.C. Mehta</em> cases).</p>
+        <p><strong>Importance &amp; Safeguards:</strong> PIL democratised access to justice, enforced socio-economic rights under Art. 21, and strengthened executive accountability. However, courts impose heavy costs against frivolous or publicity-seeking PILs to prevent misuse.</p>`
+      },
+      {
+        id: 7,
+        title: `Discuss Fundamental Duties under Article 51A.`,
+        articles: `Part IV-A, Article 51A (clauses a–k)`,
+        answer: `<p><strong>Origin &amp; Incorporation:</strong> Originally, the Constitution had no Fundamental Duties. On the recommendations of the Swaran Singh Committee, Parliament enacted the <strong>42nd Constitutional Amendment Act, 1976</strong>, inserting Part IV-A (Article 51A) containing 10 duties. An 11th duty — clause (k), requiring parents/guardians to provide educational opportunities to children aged 6–14 — was added by the <strong>86th Amendment Act, 2002</strong>.</p>
+        <p><strong>Summary of Key Duties (Art. 51A):</strong> (a) Abide by the Constitution, respect National Flag and Anthem; (b) Cherish noble ideals of the freedom struggle; (c) Uphold sovereignty, unity and integrity of India; (d) Defend the country and render national service; (e) Promote harmony and brotherhood, renounce practices derogatory to women's dignity; (f) Preserve composite culture; (g) Protect natural environment (forests, lakes, rivers, wildlife) and have compassion for living creatures; (h) Develop scientific temper and humanism; (i) Safeguard public property and abjure violence; (j) Strive for excellence; (k) Provide education to children aged 6–14.</p>
+        <p><strong>Legal Status &amp; Enforcement:</strong> Fundamental Duties apply only to citizens (not foreigners) and are non-justiciable directly by writs, though Parliament may enforce them through statutes (e.g., Prevention of Insults to National Honour Act, Wildlife Protection Act). In <em>AIIMS Students' Union v. AIIMS (2001)</em>, the SC held that Fundamental Duties are equally important as Fundamental Rights and aid in testing the reasonableness of laws. In <em>Rangnath Mishra v. Union of India (2003)</em>, the Court noted they should be enforced through both legal and social sanctions.</p>`
+      },
+      {
+        id: 8,
+        title: `Explain Article 14 – Equality before Law and Equal Protection of Laws.`,
+        articles: `Article 14`,
+        answer: `<p><strong>Text &amp; Universal Scope:</strong> Article 14 states: <em>"The State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India."</em> It applies to all persons — citizens, foreigners, and juristic persons (companies).</p>
+        <p><strong>Two Core Concepts:</strong> (1) <strong>Equality before the Law</strong> (English Common Law / A.V. Dicey's Rule of Law): Negative concept implying absence of special privileges and equal subjection of all persons, regardless of rank, to the ordinary law of the land. (2) <strong>Equal Protection of the Laws</strong> (US 14th Amendment): Positive concept requiring substantive equality — equals must be treated equally and unequals must not be treated alike.</p>
+        <p><strong>Test of Reasonable Classification (Old Doctrine):</strong> Article 14 forbids class legislation, not reasonable classification. As laid down in <em>State of West Bengal v. Anwar Ali Sarkar (1952)</em> and <em>Ram Krishna Dalmia v. Justice Tendolkar (1958)</em>, a valid classification must satisfy two conditions: (i) <strong>Intelligible Differentia</strong> (a clear, real distinction separating the grouped class from others); and (ii) <strong>Rational Nexus</strong> (a logical connection between the differentiation and the object of the statute).</p>
+        <p><strong>Doctrine of Non-Arbitrariness (New Doctrine):</strong> In <em>E.P. Royappa v. State of Tamil Nadu (1973)</em>, Justice Bhagwati held that equality is a dynamic concept and <strong>arbitrariness is the sworn enemy of equality</strong>; any arbitrary State action violates Art. 14 even without classification. Reinforced in <em>Maneka Gandhi (1978)</em>, <em>Air India v. Nargesh Meerza (1981)</em>, <em>Shayara Bano (2017)</em> (manifest arbitrariness), and <em>Navtej Singh Johar (2018)</em>.</p>`
+      },
+      {
+        id: 9,
+        title: `Discuss Cultural and Educational Rights of Minorities under Articles 29 and 30.`,
+        articles: `Articles 29 and 30, Article 15(5)`,
+        answer: `<p><strong>Purpose:</strong> Articles 29 and 30 protect the linguistic, script, cultural, and educational autonomy of minorities so that India's composite culture thrives without majoritarian assimilation.</p>
+        <p><strong>Article 29 — Protection of Interests of Minorities:</strong> (1) <em>Art. 29(1)</em> gives any section of citizens residing in India having a distinct language, script, or culture the right to conserve it. Crucially, the phrase "section of citizens" covers both minorities and majorities. (2) <em>Art. 29(2)</em> prohibits denial of admission to any State-maintained or State-aided educational institution solely on grounds of religion, race, caste, language, or any of them (subject to Art. 15(4) reservations).</p>
+        <p><strong>Article 30 — Right to Establish and Administer Educational Institutions:</strong> (1) <em>Art. 30(1)</em> grants all religious and linguistic minorities the right to establish and administer educational institutions of their choice. If the State acquires their property, compensation must not abrogate the right. (2) <em>Art. 30(2)</em> bars the State from discriminating against minority institutions in granting financial aid. Also, Art. 15(5) exempts minority institutions from reservation mandates.</p>
+        <p><strong>Judicial Principles (T.M.A. Pai Foundation v. State of Karnataka, 2002):</strong> An 11-judge Bench held that: (a) "minority" is determined with reference to the <strong>State</strong> as the unit, not the nation as a whole; (b) the right to administer is not a right to maladminister — the State may impose reasonable regulations regarding academic standards, teacher qualifications, and hygiene, especially in aided institutions, without destroying minority character.</p>`
+      },
+      {
+        id: 10,
+        title: `Explain Article 20 – Protection against Ex-post-facto Laws, Double Jeopardy and Self-incrimination.`,
+        articles: `Article 20(1), 20(2), 20(3)`,
+        answer: `<p><strong>Significance:</strong> Article 20 guarantees three vital criminal-justice safeguards to any person (citizen or foreigner) accused of an offence. Under the 44th Amendment, Articles 20 and 21 cannot be suspended even during a National Emergency.</p>
+        <p><strong>1. Protection against Ex-Post-Facto Laws [Art. 20(1)]:</strong> No person shall be convicted of any offence except for violation of a law in force at the time of commission of the act, nor subjected to a penalty greater than what could have been inflicted then. In <em>Kedar Nath Bajoria v. State of WB</em> and <em>Keshavan Madhava Menon (1951)</em>, it was clarified that this prohibition applies strictly to <strong>criminal laws and punishments</strong>, not civil liabilities, tax laws, or beneficial reductions in punishment.</p>
+        <p><strong>2. Protection against Double Jeopardy [Art. 20(2)]:</strong> <em>"No person shall be prosecuted and punished for the same offence more than once."</em> Based on the maxim <em>nemo debet bis vexari</em>. In <em>Maqbool Hussain v. State of Bombay (1953)</em>, the SC held that both "prosecution" and "punishment" before a judicial court/tribunal are required; departmental or customs confiscation proceedings do not bar a subsequent criminal trial.</p>
+        <p><strong>3. Protection against Self-Incrimination [Art. 20(3)]:</strong> <em>"No person accused of any offence shall be compelled to be a witness against himself."</em> Protects against testimonial compulsion — oral or documentary (<em>M.P. Sharma v. Satish Chandra, 1954</em>). In <em>State of Bombay v. Kathi Kalu Oghad (1961)</em>, the SC held that taking thumb impressions, handwriting specimens, or bodily examination for identification does not amount to being a "witness" against oneself. Similarly, involuntary narco-analysis/polygraph tests violate Art. 20(3) (<em>Selvi v. State of Karnataka, 2010</em>).</p>`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 25 PRIORITY TOPICS (WITH ALL 7 REQUIRED SUB-SECTIONS)
+    // =========================================================================
+    const TOPICS = [
+      {
+        id: `t1`, num: 1, priority: 1,
+        title: `Nature and Federal Features of Indian Constitution`,
+        articles: `Arts. 1, 3, 131, 155–156, 200, 245–254, 249, 352, 356, 360, 368, 7th Schedule`,
+        simple: `The Indian Constitution blends a federal structure (division of powers between Union and States) with strong unitary features during national exigencies, earning descriptions like "quasi-federal" or "co-operative federalism".`,
+        notes: [
+          { h: `Essential Federal Characteristics in India`, b: `<p>According to Prof. K.C. Wheare, federalism means dividing powers so that general and regional governments are each, within a sphere, co-ordinate and independent. India satisfies all five classical tests of federalism:</p><ul class="clean-list"><li><strong>Distribution of Powers:</strong> The Seventh Schedule divides legislative subjects into List I (Union), List II (State), and List III (Concurrent).</li><li><strong>Supremacy of Constitution:</strong> Both Centre and States derive authority from the Constitution and are subordinate to it.</li><li><strong>Written Constitution:</strong> Reduces Centre-State disputes over jurisdiction.</li><li><strong>Rigidity:</strong> Federal provisions (e.g., Art. 368, 7th Schedule, SC/HC powers) require a special Parliamentary majority plus ratification by at least half the State Legislatures.</li><li><strong>Authority of Independent Courts:</strong> Supreme Court acts as umpire under Art. 131.</li></ul>` },
+          { h: `Unitary / Centralising Modifications`, b: `<p>Critics point to strong centralising provisions: (1) <strong>Governor's Appointment &amp; Veto:</strong> Appointed by the President (Arts. 155–156) and may reserve State Bills for Presidential assent (Art. 200, e.g., Kerala Education Bill). (2) <strong>Art. 249:</strong> Parliament can legislate on State List items if Rajya Sabha passes a 2/3rd resolution in national interest. (3) <strong>Art. 3:</strong> Parliament can create new States or alter existing boundaries/names unilaterally. (4) <strong>Emergency Provisions (Arts. 352, 356, 360):</strong> Suspend normal division of powers and empower Centre to direct States (Art. 256) or assume State administration. (5) Single citizenship, All-India Services, and integrated judiciary.</p>` }
+        ],
+        examples: `During a Proclamation of Emergency under Art. 352, Parliament can legislate on State List subjects and modify Centre-State revenue distribution (Arts. 268–279). Conversely, in normal times, State governments exercise exclusive control over police, public health, and agriculture.`,
+        cases: `<ul class="clean-list"><li><strong>S.R. Bommai v. Union of India (1994):</strong> 9-judge Bench held federalism is part of the Basic Structure; Art. 356 cannot be used arbitrarily to dismiss State governments.</li><li><strong>State of West Bengal v. Union of India (1963):</strong> Majority viewed India as not strictly federal on US lines, though Justice Subba Rao dissented affirming federal balance.</li></ul>`,
+        examAnswer: `India is a federal polity in structure with unitary tilt in emergencies. While Prof. Wheare called it "quasi-federal" and Jennings noted a "strong centralising tendency", Dr. B.R. Ambedkar emphasised that States derive independent authority from the Constitution itself and not from the Centre. After <em>S.R. Bommai (1994)</em>, federalism is entrenched as Basic Structure.`,
+        revision: `Dual polity + 7th Schedule + Written/Rigid Constitution + SC Umpire = Federal. Arts. 3, 155, 249, 352–360 = Unitary tilt. <em>S.R. Bommai</em>: Federalism is Basic Structure.`
+      },
+      {
+        id: `t2`, num: 2, priority: 1,
+        title: `Preamble – Objectives, Features and 42nd Amendment`,
+        articles: `Preamble, Article 368`,
+        simple: `The Preamble is the introductory philosophical charter of the Constitution declaring India's source of authority, nature of the State, four core objectives, and date of adoption.`,
+        notes: [
+          { h: `History &amp; Key Terms of Nature of State`, b: `<p>Based on Nehru's Objectives Resolution (22 Jan 1947), adopted on 26 November 1949. Key descriptors: <strong>We, the People</strong> (popular sovereignty); <strong>Sovereign</strong> (independent external/internal authority); <strong>Socialist</strong> (mixed economy, democratic socialism); <strong>Secular</strong> (equal state respect to all religions); <strong>Democratic</strong> (government accountable via elections); <strong>Republic</strong> (elected Head of State — President, not hereditary monarch).</p>` },
+          { h: `Objectives, Legal Status &amp; 42nd Amendment`, b: `<p><strong>Objectives:</strong> Justice (Social, Economic, Political), Liberty (thought, expression, belief, faith, worship), Equality (status and opportunity), and Fraternity (dignity of individual + unity and integrity of the Nation). Dr. Ambedkar stressed liberty, equality, and fraternity form an inseparable trinity.</p><p><strong>Status:</strong> <em>Berubari (1960)</em> excluded it from the Constitution, but <em>Kesavananda Bharati (1973)</em> and <em>LIC of India (1995)</em> held it is an <strong>integral part</strong>, though not directly enforceable in court. <strong>42nd Amendment (1976):</strong> Added "Socialist", "Secular", and "Integrity".</p>` }
+        ],
+        examples: `When statutory language or an Article is ambiguous, courts refer to the Preamble — e.g., using "Secular" and "Fraternity" to interpret religious freedom and equality provisions.`,
+        cases: `<ul class="clean-list"><li><strong>In re Berubari Union (1960):</strong> Preamble is the key to makers' minds, not part of Constitution.</li><li><strong>Kesavananda Bharati (1973):</strong> Overruled Berubari; Preamble is part of Constitution, amendable under Art. 368 subject to Basic Structure.</li><li><strong>Union Govt. v. LIC of India (1995):</strong> Integral part, not independently enforceable.</li></ul>`,
+        examAnswer: `The Preamble encapsulates India's constitutional identity. Though non-justiciable independently, it guides constitutional interpretation and houses core Basic Structure values like sovereignty, secularism, democracy, and republic, reinforced by the 42nd Amendment (1976).`,
+        revision: `Adopted 26 Nov 1949. 42nd Amend (1976) added Socialist, Secular, Integrity. <em>Kesavananda</em> overruled <em>Berubari</em>: Preamble = part of Constitution + Basic Structure.`
+      },
+      {
+        id: `t3`, num: 3, priority: 1,
+        title: `Article 21 – Right to Life and Personal Liberty`,
+        articles: `Article 21, Articles 14, 19`,
+        simple: `Article 21 guarantees that no person shall be deprived of life or personal liberty except according to a fair, just, and reasonable procedure established by law.`,
+        notes: [
+          { h: `From Narrow Gopalan to Expansive Maneka Gandhi`, b: `<p>In <em>A.K. Gopalan (1950)</em>, "procedure established by law" meant any enacted statute, and personal liberty meant merely freedom from physical restraint. In <em>Maneka Gandhi v. Union of India (1978)</em>, impounding a passport without hearing was challenged. The SC overruled <em>Gopalan</em>, establishing the <strong>Golden Triangle (Arts. 14, 19, 21)</strong>: any law restricting liberty must pass tests of fairness, non-arbitrariness, and reasonableness.</p>` },
+          { h: `Unenumerated Rights Read into Article 21`, b: `<ul class="clean-list"><li><strong>Human Dignity:</strong> Life means living with dignity, nutrition, clothing, and shelter (<em>Francis Coralie Mullin, 1981</em>).</li><li><strong>Livelihood:</strong> Eviction of pavement dwellers requires fair procedure (<em>Olga Tellis, 1985</em>).</li><li><strong>Privacy:</strong> Fundamental right intrinsic to dignity and autonomy (<em>K.S. Puttaswamy, 2017</em>).</li><li><strong>Safe Workplace:</strong> Vishaka guidelines against sexual harassment (<em>Vishaka, 1997</em>).</li><li><strong>Right to Die with Dignity:</strong> Passive euthanasia permitted under strict safeguards (<em>Aruna Shanbaug, 2011</em>).</li><li><strong>Sexual Autonomy:</strong> Decriminalised consensual same-sex acts (<em>Navtej Singh Johar, 2018</em>).</li></ul>` }
+        ],
+        examples: `Passport impounding without reasons or hearing violates Art. 21; similarly, paying workers below minimum wage or exposing them to unsafe workplaces violates the right to live with dignity.`,
+        cases: `<ul class="clean-list"><li><strong>A.K. Gopalan (1950):</strong> Narrow literal view (overruled).</li><li><strong>Maneka Gandhi (1978):</strong> Procedure must be fair, just, reasonable; Golden Triangle.</li><li><strong>Francis Coralie Mullin (1981):</strong> Life = human dignity.</li><li><strong>Olga Tellis (1985):</strong> Right to livelihood.</li><li><strong>K.S. Puttaswamy (2017):</strong> Right to privacy is fundamental.</li></ul>`,
+        examAnswer: `Article 21 has evolved from a formal safeguard against arbitrary executive arrest into the fountainhead of human rights in India. Post-<em>Maneka Gandhi</em>, substantive due process requires every law affecting life or liberty to be just, fair, and reasonable.`,
+        revision: `Citizens + Aliens. Non-suspendable (44th Amend). <em>Gopalan</em> (1950) → <em>Maneka</em> (1978) Golden Triangle. Covers dignity, livelihood, privacy, safe workplace, passive euthanasia.`
+      },
+      {
+        id: `t4`, num: 4, priority: 1,
+        title: `Article 19 – Freedom of Speech and Expression; Reasonable Restrictions`,
+        articles: `Article 19(1)(a)–(g), Clauses (2)–(6)`,
+        simple: `Article 19 grants six core democratic freedoms exclusively to Indian citizens, led by Freedom of Speech and Expression under Art. 19(1)(a), subject to specified reasonable restrictions.`,
+        notes: [
+          { h: `Six Freedoms &amp; Scope of Art. 19(1)(a)`, b: `<p>Art. 19(1) guarantees: (a) Speech &amp; Expression; (b) Peaceful unarmed assembly; (c) Associations/Unions; (d) Free movement; (e) Residence/Settlement; (g) Profession/Trade. Speech includes print, digital media, right to know (<em>Raj Narain, 1975</em>), right to silence (<em>Bijoe Emmanuel, 1986</em>), right to reply (<em>LIC v. Manubhai Shah, 1992</em>), and flying the National Flag (<em>Naveen Jindal, 2004</em>).</p>` },
+          { h: `Eight Grounds of Restriction under Art. 19(2)`, b: `<p>The State may impose reasonable restrictions by law only on: (1) Sovereignty &amp; integrity of India; (2) Security of the State; (3) Friendly relations with foreign States; (4) Public order; (5) Decency or morality; (6) Contempt of court; (7) Defamation; (8) Incitement to an offence. Restrictions cannot be vague or disproportionate (<em>Shreya Singhal, 2015</em>).</p>` }
+        ],
+        examples: `Banning newspaper circulation or imposing pre-censorship violates Art. 19(1)(a), whereas penalising speech that directly incites violent riots is valid under "public order".`,
+        cases: `<ul class="clean-list"><li><strong>Romesh Thappar v. State of Madras (1950):</strong> Press freedom essential to democracy; "public safety" exceeded Art. 19(2).</li><li><strong>Brij Bhushan (1950):</strong> Pre-censorship unconstitutional.</li><li><strong>Shreya Singhal v. Union of India (2015):</strong> Struck down Sec. 66A IT Act; distinguished discussion, advocacy, and incitement.</li></ul>`,
+        examAnswer: `Article 19(1)(a) protects free exchange of ideas, press freedom, right to know, and right to silence, while Art. 19(2) balances individual expression with collective security and public order through strictly tailored reasonable restrictions.`,
+        revision: `Citizens only. 6 freedoms (19(1)(a)-(g); (f) deleted). Art. 19(2) has 8 exhaustive grounds. <em>Romesh Thappar</em> + <em>Shreya Singhal</em> (advocacy vs. incitement).`
+      },
+      {
+        id: `t5`, num: 5, priority: 1,
+        title: `Relationship between Fundamental Rights and DPSPs`,
+        articles: `Part III (Arts. 12–35), Part IV (Arts. 36–51), Article 31C`,
+        simple: `Fundamental Rights protect individual civil liberties through courts, while Directive Principles guide the State toward social and economic justice; together they form the core of the Constitution.`,
+        notes: [
+          { h: `Distinction Between FRs and DPSPs`, b: `<table class="academic-table"><thead><tr><th>Basis</th><th>Fundamental Rights (Part III)</th><th>DPSPs (Part IV)</th></tr></thead><tbody><tr><td>Enforceability</td><td>Justiciable under Arts. 32 &amp; 226</td><td>Non-justiciable (Art. 37)</td></tr><tr><td>Nature</td><td>Mostly negative limits on State</td><td>Positive duties for Welfare State</td></tr><tr><td>Source</td><td>US Bill of Rights</td><td>Irish Constitution (1937) / GOI Act 1935</td></tr><tr><td>Aim</td><td>Political democracy</td><td>Social &amp; economic democracy</td></tr></tbody></table>` },
+          { h: `Judicial Evolution of Conflict &amp; Harmony`, b: `<p>Initially in <em>Champakam Dorairajan (1951)</em>, FRs prevailed over DPSPs. <em>Golaknath (1967)</em> barred amending FRs for DPSPs. The 25th Amendment (Art. 31C) and 42nd Amendment sought absolute DPSP supremacy. In <em>Kesavananda Bharati (1973)</em>, judicial review was preserved. In <em>Minerva Mills (1980)</em>, the SC struck down blanket DPSP supremacy, holding that <strong>harmony and balance between FRs and DPSPs is Basic Structure</strong>. In <em>Unni Krishnan (1993)</em>, both were read as complementary.</p>` }
+        ],
+        examples: `Article 45 (DPSP for early education) was used alongside Article 21 in <em>Unni Krishnan</em> to recognise free education up to age 14 as a Fundamental Right, culminating in Article 21A.`,
+        cases: `<ul class="clean-list"><li><strong>Champakam Dorairajan (1951):</strong> FRs prevail over DPSPs in direct conflict.</li><li><strong>Kesavananda Bharati (1973):</strong> Upheld Art. 31C for 39(b)/(c); struck down exclusion of judicial review.</li><li><strong>Minerva Mills (1980):</strong> Balance between Part III and Part IV is Basic Structure.</li><li><strong>Unni Krishnan (1993):</strong> Complementary reading.</li></ul>`,
+        examAnswer: `Fundamental Rights and DPSPs are not antithetical; rather, as <em>Minerva Mills</em> held, they are two wheels of the constitutional chariot. Political liberty without socio-economic welfare is hollow, and welfare without liberty leads to authoritarianism.`,
+        revision: `<em>Champakam</em> (FR wins) → <em>Golaknath</em> (FR unamendable) → 25th/42nd Amend → <em>Kesavananda</em> → <em>Minerva Mills</em> (Harmony = Basic Structure) → <em>Unni Krishnan</em> (Complementary).`
+      },
+      {
+        id: `t6`, num: 6, priority: 1,
+        title: `Public Interest Litigation (PIL)`,
+        articles: `Articles 32 and 226`,
+        simple: `PIL allows any public-spirited person to approach the Supreme Court or High Courts on behalf of disadvantaged groups whose constitutional or legal rights are violated.`,
+        notes: [
+          { h: `Origin &amp; Relaxation of Locus Standi`, b: `<p>Traditional Anglo-Saxon litigation required <em>locus standi</em> — only the personally injured party could sue. In India, vast poverty and illiteracy prevented victims from approaching courts. Justices P.N. Bhagwati and V.R. Krishna Iyer relaxed locus standi, enabling representative standing and <em>epistolary jurisdiction</em> (treating letters as writ petitions).</p>` },
+          { h: `Scope, Contributions &amp; Abuse Check`, b: `<p>PIL expanded Art. 21 into bonded labour relief, prison reforms, clean environment, and legal aid. To curb frivolous petitions filed for publicity or political gain, courts require bona fide public interest and impose exemplary costs for misuse.</p>` }
+        ],
+        examples: `An NGO filing a writ petition under Art. 32 on behalf of stone-quarry bonded labourers who cannot afford lawyers (<em>Bandhua Mukti Morcha</em>).`,
+        cases: `<ul class="clean-list"><li><strong>S.P. Gupta v. Union of India (1981):</strong> Formalised PIL and relaxed locus standi for public-spirited citizens.</li><li><strong>Bandhua Mukti Morcha v. Union of India (1984):</strong> Letter treated as Art. 32 petition; SC ordered identification and rehabilitation of bonded labourers.</li><li><strong>Hussainara Khatoon v. State of Bihar (1979):</strong> Speedy trial for undertrial prisoners.</li></ul>`,
+        examAnswer: `PIL democratised constitutional remedies under Arts. 32 and 226 by shifting focus from individual injury to collective justice, while courts guard against vexatious misuse.`,
+        revision: `Relaxed locus standi + epistolary jurisdiction. Pioneers: Bhagwati &amp; Krishna Iyer JJ. Key cases: <em>S.P. Gupta</em> (1981), <em>Bandhua Mukti Morcha</em> (1984).`
+      },
+      {
+        id: `t7`, num: 7, priority: 1,
+        title: `Fundamental Duties – Article 51A`,
+        articles: `Part IV-A, Article 51A(a)–(k)`,
+        simple: `Added by the 42nd Amendment (1976), Article 51A lists 11 civic and moral obligations of Indian citizens, reminding them that rights entail corresponding duties.`,
+        notes: [
+          { h: `Background &amp; List of 11 Duties`, b: `<p>Recommended by the Swaran Singh Committee (42nd Amendment, 1976) with 10 duties; 11th duty [51A(k) — parent/guardian to educate child aged 6–14] added by 86th Amendment (2002). Duties cover: respecting Constitution/Flag/Anthem (a); freedom struggle ideals (b); sovereignty/unity/integrity (c); defending India (d); harmony &amp; dignity of women (e); composite culture (f); natural environment &amp; compassion (g); scientific temper &amp; reform (h); safeguarding public property &amp; abjuring violence (i); striving for excellence (j); child education (k).</p>` },
+          { h: `Legal Enforceability`, b: `<p>Non-justiciable directly by writs, applicable to citizens only. However, Parliament enforces several duties via statutes (Prevention of Insults to National Honour Act, Wildlife Protection Act, Forest Conservation Act) and courts rely on Art. 51A to uphold reasonable restrictions.</p>` }
+        ],
+        examples: `Using Art. 51A(g) to uphold environmental regulations or ban polluting industries near heritage sites.`,
+        cases: `<ul class="clean-list"><li><strong>AIIMS Students' Union v. AIIMS (2001):</strong> Fundamental Duties are equally important as Fundamental Rights and aid constitutional interpretation.</li><li><strong>Shri Rangnath Mishra v. Union of India (2003):</strong> Duties should be enforced through both legal and social sanctions.</li></ul>`,
+        examAnswer: `Though non-enforceable directly, Fundamental Duties under Art. 51A promote democratic discipline, environmental stewardship, and national unity, and help courts determine the reasonableness of laws restricting FRs.`,
+        revision: `Part IV-A, 42nd Amend (1976, 10 duties) + 86th Amend (2002, 51A(k)). Citizens only. Cases: <em>AIIMS Students' Union</em>, <em>Rangnath Mishra</em>.`
+      },
+      {
+        id: `t8`, num: 8, priority: 2,
+        title: `Article 14 – Equality before Law and Equal Protection of Laws`,
+        articles: `Article 14`,
+        simple: `Article 14 guarantees every person within India's territory both formal legal equality (no one above the law) and substantive equal protection (like treatment for likes).`,
+        notes: [
+          { h: `Dual Expression: UK vs US Origin`, b: `<p><strong>Equality before the law</strong> (UK Common Law / Dicey): absence of special privilege; every official is subject to ordinary courts. <strong>Equal protection of the laws</strong> (US 14th Amendment): equal treatment in similar circumstances, permitting differential treatment when real differences exist.</p>` },
+          { h: `Universal Applicability &amp; Exceptions`, b: `<p>Available to citizens, foreigners, and corporations. Exceptions include diplomatic immunity and constitutional immunities (Art. 361 for President/Governors). Substantive equality allows progressive taxation and affirmative action.</p>` }
+        ],
+        examples: `Taxing higher income brackets at higher rates satisfies equal protection because income capacity differs substantively.`,
+        cases: `<ul class="clean-list"><li><strong>Air India v. Nargesh Meerza (1981):</strong> Struck down arbitrary termination of air hostesses upon marriage/first pregnancy.</li><li><strong>Joseph Shine v. Union of India (2018):</strong> Struck down Sec. 497 IPC (adultery) for treating women as chattel.</li><li><strong>Shayara Bano v. Union of India (2017):</strong> Instant triple talaq struck down as manifestly arbitrary.</li></ul>`,
+        examAnswer: `Article 14 harmonises negative non-privilege with positive substantive equality, protecting all persons against discriminatory laws and arbitrary executive action.`,
+        revision: `All persons. Equality before law (UK, negative) + Equal protection (US, positive). <em>Nargesh Meerza</em>, <em>Shayara Bano</em>, <em>Joseph Shine</em>.`
+      },
+      {
+        id: `t9`, num: 9, priority: 2,
+        title: `Reasonable Classification and Doctrine of Non-arbitrariness`,
+        articles: `Article 14`,
+        simple: `Article 14 permits reasonable classification based on intelligible differentia and rational nexus, while the modern non-arbitrariness doctrine strikes down any capricious State action.`,
+        notes: [
+          { h: `Twin Test of Reasonable Classification`, b: `<p>Prohibits class legislation (arbitrary favouring of a group), permits reasonable classification if two cumulative conditions are met: (1) <strong>Intelligible Differentia:</strong> clear, real distinction separating the grouped persons/things from those left out; (2) <strong>Rational Nexus:</strong> logical relationship between the basis of classification and the object sought by the statute.</p>` },
+          { h: `New Doctrine: Non-Arbitrariness`, b: `<p>In <em>E.P. Royappa (1973)</em>, the SC expanded Art. 14 beyond classification: "Equality and arbitrariness are sworn enemies." Even a single-person or non-classified executive/legislative act fails Art. 14 if manifestly arbitrary, whimsical, or disproportionate.</p>` }
+        ],
+        examples: `Valid: Cut-off date for a new pension scheme due to financial feasibility (<em>TNEB v. Veeraswamy, 1999</em>). Invalid: Unguided discretion to refer any case to special courts (<em>Anwar Ali Sarkar, 1952</em>).`,
+        cases: `<ul class="clean-list"><li><strong>State of WB v. Anwar Ali Sarkar (1952):</strong> Struck down arbitrary referral lacking rational nexus.</li><li><strong>Ram Krishna Dalmia v. Justice Tendolkar (1958):</strong> Summarised principles of reasonable classification.</li><li><strong>E.P. Royappa v. State of TN (1973):</strong> Originated Doctrine of Non-arbitrariness.</li></ul>`,
+        examAnswer: `Article 14 operates through two complementary tests: the classical Twin Test (Intelligible Differentia + Rational Nexus) and the dynamic Royappa Non-arbitrariness Test.`,
+        revision: `Twin Test: Intelligible Differentia + Rational Nexus (<em>Dalmia</em>, <em>Anwar Ali</em>). New Test: Arbitrariness = antithesis of equality (<em>Royappa</em>).`
+      },
+      {
+        id: `t10`, num: 10, priority: 2,
+        title: `Cultural and Educational Rights – Articles 29 and 30`,
+        articles: `Articles 29(1), 29(2), 30(1), 30(2), 15(5)`,
+        simple: `Articles 29 and 30 safeguard the right of distinct cultural/linguistic sections to preserve their heritage and empower religious and linguistic minorities to establish and administer educational institutions.`,
+        notes: [
+          { h: `Article 29: Conservation &amp; Non-Discrimination`, b: `<p><strong>Art. 29(1):</strong> Any section of citizens (minorities or majorities) with a distinct language, script, or culture has the right to conserve it. <strong>Art. 29(2):</strong> No citizen shall be denied admission to State-maintained or State-aided educational institutions on grounds only of religion, race, caste, language, or any of them.</p>` },
+          { h: `Article 30: Minority Educational Institutions`, b: `<p><strong>Art. 30(1):</strong> Religious and linguistic minorities can establish and administer institutions of their choice. <strong>Art. 30(2):</strong> State cannot discriminate in granting aid on minority grounds. Three categories exist: seeking neither recognition nor aid; seeking recognition only; seeking both recognition and aid.</p>` }
+        ],
+        examples: `A linguistic minority community in a State may run a college teaching in its mother tongue while maintaining State-prescribed teacher qualification standards.`,
+        cases: `<ul class="clean-list"><li><strong>T.M.A. Pai Foundation v. State of Karnataka (2002):</strong> Minority status is State-wise; right to administer does not permit maladministration; reasonable State regulation allowed.</li><li><strong>St. Stephen's College v. University of Delhi (1992):</strong> Aided minority institutions may reserve up to 50% seats for their community while admitting others on merit.</li></ul>`,
+        examAnswer: `Articles 29 and 30 operationalise India's pluralistic secularism by shielding minority institutions from State takeover and discriminatory aid policies, balanced with academic regulation under <em>T.M.A. Pai</em>.`,
+        revision: `29(1) = any section of citizens. 29(2) = no admission bias in State/aided schools. 30(1) = minority right to establish/administer. <em>T.M.A. Pai</em>: State is unit.`
+      },
+      {
+        id: `t11`, num: 11, priority: 2,
+        title: `Who Can Claim Fundamental Rights and Against Whom?`,
+        articles: `Article 12, Articles 15, 16, 19, 29, 30 vs. 14, 20, 21, 23, 24, 25`,
+        simple: `Some Fundamental Rights belong exclusively to citizens while others protect all persons; most are enforceable only against the "State" under Article 12, with horizontal exceptions like Articles 15(2), 17, 23, and 24.`,
+        notes: [
+          { h: `Who Can Claim? Citizens vs. All Persons`, b: `<p><strong>Citizens Only:</strong> Articles 15, 16, 19, 29, and 30. Corporations are not "citizens" under Art. 19 (<em>Tata Engineering</em>), though shareholders can sue if their rights are affected (<em>Bennett Coleman</em>). <strong>All Persons (Citizens + Foreigners + Legal Entities):</strong> Articles 14, 20, 21, 21A, 22, 23, 24, 25, 26, 27, 28.</p>` },
+          { h: `Against Whom? Meaning of "State" (Article 12)`, b: `<p>Art. 12 defines "State" as: (1) Government and Parliament of India; (2) Government and Legislature of each State; (3) Local authorities (municipalities, panchayats — <em>Mohammed Yasin</em>); (4) <strong>Other Authorities</strong> within India or under Government control.</p><p><strong>Tests for "Other Authorities":</strong> In <em>R.D. Shetty v. IAAI (1979)</em> and <em>Ajay Hasia (1981)</em>, the SC laid down functional/financial/administrative control tests (e.g., ONGC, Electricity Boards, CSIR in <em>Pradeep Kumar Biswas, 2002</em>). However, BCCI was held NOT a State in <em>Zee Telefilms (2005)</em> as it lacks statutory creation and deep government control. Judiciary is not "State" when exercising judicial functions (<em>Mirajkar, 1967</em>), though subject to Constitution. <strong>Horizontal Rights (against private individuals):</strong> Arts. 15(2), 17, 23, 24.</p>` }
+        ],
+        examples: `A foreign tourist in India can claim protection of Art. 21 (fair procedure) and Art. 14, but cannot claim Art. 19(1)(g) to start a business. A private employer practising forced labour violates Art. 23 directly.`,
+        cases: `<ul class="clean-list"><li><strong>R.D. Shetty v. IAAI (1979):</strong> Instrumentalities/agencies of State under Art. 12.</li><li><strong>Ajay Hasia v. Khalid Mujib (1981):</strong> Six-factor test for State agency.</li><li><strong>Pradeep Kumar Biswas (2002):</strong> Financial, functional, administrative domination test.</li><li><strong>Zee Telefilms v. Union of India (2005):</strong> BCCI is not State under Art. 12.</li></ul>`,
+        examAnswer: `Fundamental Rights divide into citizen-only rights and universal human rights, enforceable primarily against the expanded definition of "State" under Art. 12, plus specific horizontal protections against private exploitation and untouchability.`,
+        revision: `Citizens only: 15, 16, 19, 29, 30. All persons: 14, 20–28. Art. 12 State = Union, States, Local, Other Authorities (<em>R.D. Shetty</em>, <em>Ajay Hasia</em>; BCCI ≠ State).`
+      },
+      {
+        id: `t12`, num: 12, priority: 2,
+        title: `Article 20 – Protection in Respect of Conviction for Offences`,
+        articles: `Articles 20(1), 20(2), 20(3)`,
+        simple: `Article 20 protects accused persons against retroactive criminal laws (ex-post-facto), being tried and punished twice for the same offence (double jeopardy), and forced self-incrimination.`,
+        notes: [
+          { h: `Ex-Post-Facto Laws &amp; Double Jeopardy`, b: `<p><strong>Art. 20(1):</strong> Criminal liability and enhanced penalties cannot apply retroactively; civil penalties or reduced punishments are not barred (<em>Keshavan Madhava Menon, 1951</em>). <strong>Art. 20(2):</strong> Requires both prosecution AND punishment by a judicial court/tribunal for the same offence; administrative penalties like customs confiscation do not trigger double jeopardy (<em>Maqbool Hussain, 1953</em>).</p>` },
+          { h: `Protection Against Self-Incrimination [Art. 20(3)]`, b: `<p>Applies only to a person <em>accused of an offence</em> facing <em>compulsion</em> to be a <em>witness against himself</em>. Covers oral testimony and incriminating documents (<em>M.P. Sharma, 1954</em>), as well as involuntary narco/polygraph tests (<em>Selvi, 2010</em>), but excludes physical samples like fingerprints or handwriting (<em>Kathi Kalu Oghad, 1961</em>).</p>` }
+        ],
+        examples: `If Parliament criminalises an act in 2025, a person cannot be prosecuted for performing that act in 2024.`,
+        cases: `<ul class="clean-list"><li><strong>Maqbool Hussain v. State of Bombay (1953):</strong> Customs confiscation ≠ judicial prosecution.</li><li><strong>M.P. Sharma (1954):</strong> Covers documentary compulsion.</li><li><strong>Kathi Kalu Oghad (1961):</strong> Fingerprints/handwriting allowed.</li></ul>`,
+        examAnswer: `Article 20 forms the bedrock of fair criminal process in India, safeguarding every accused person from retroactive penalisation, double punishment, and testimonial compulsion, and remains non-suspendable even during emergency.`,
+        revision: `20(1) Ex-post-facto (criminal only). 20(2) Double jeopardy (prosecuted + punished). 20(3) Self-incrimination (testimonial compulsion; fingerprints allowed).`
+      },
+      {
+        id: `t13`, num: 13, priority: 2,
+        title: `Freedom of Religion – Articles 25–28`,
+        articles: `Articles 25, 26, 27, 28`,
+        simple: `Articles 25 to 28 establish India's secular framework by protecting individual freedom of conscience and religious practice, denominational autonomy, tax immunity, and secular State education.`,
+        notes: [
+          { h: `Individual &amp; Denominational Rights (Arts. 25–26)`, b: `<p><strong>Art. 25:</strong> Every person has freedom of conscience and right to profess, practise, and propagate religion, subject to <em>public order, morality, health, and other FRs</em>. State may regulate secular/economic aspects [25(2)(a)] and enact social welfare/temple-entry laws [25(2)(b)]. Carrying <em>kirpan</em> is Sikh religious profession; "Hindus" includes Sikhs, Jains, Buddhists. <strong>Art. 26:</strong> Religious denominations can establish/maintain institutions, manage religious affairs, and own/administer property, subject to public order, morality, and health.</p>` },
+          { h: `Taxation &amp; Religious Instruction (Arts. 27–28)`, b: `<p><strong>Art. 27:</strong> No person compelled to pay taxes whose proceeds specifically promote any particular religion. <strong>Art. 28:</strong> Prohibits religious instruction in wholly State-funded institutions (except State-administered endowment trusts); in State-aided/recognised institutions, attendance at religious instruction requires consent.</p>` }
+        ],
+        examples: `Forcing students in a government school to sing or participate against their conscientious religious beliefs violates Art. 25 (<em>Bijoe Emmanuel, 1987</em>).`,
+        cases: `<ul class="clean-list"><li><strong>Shirur Mutt Case (1954):</strong> "Religion" protects beliefs and essential rituals integral to the faith.</li><li><strong>Mohd. Hanif Quareshi (1958):</strong> Cow sacrifice on Bakr-Id not essential to Islam.</li><li><strong>Acharya Jagdishwaranand (1984):</strong> Public Tandava dance with skulls/weapons not essential to Ananda Marga.</li><li><strong>Sabarimala Case (2018):</strong> Exclusion of women aged 10–50 struck down as unconstitutional.</li></ul>`,
+        examAnswer: `Religious freedom under Arts. 25–28 is broad yet balanced: the Doctrine of Essentiality protects core religious tenets while empowering the State to regulate secular activities and ensure gender equality and public order.`,
+        revision: `25 = Individual conscience/propagate. 26 = Denomination. 27 = No religious tax. 28 = State schools secular. Doctrine of Essentiality (<em>Shirur Mutt</em>).`
+      },
+      {
+        id: `t14`, num: 14, priority: 2,
+        title: `Reservation and Protective Discrimination`,
+        articles: `Articles 15(3)–(6), 16(3)–(6), 46, 335`,
+        simple: `Protective discrimination empowers the State to take affirmative action — including educational and employment reservations — to uplift women, children, SCs, STs, OBCs, and Economically Weaker Sections (EWS).`,
+        notes: [
+          { h: `Educational Reservations (Art. 15)`, b: `<p><strong>Art. 15(3):</strong> Special provisions for women and children. <strong>Art. 15(4):</strong> Added by 1st Amendment (1951) after <em>Champakam Dorairajan</em> to enable reservations for SEBCs, SCs, STs. <strong>Art. 15(5):</strong> Added by 93rd Amendment — extends reservations to aided/unaided private institutions (excluding minority institutions under Art. 30). <strong>Art. 15(6):</strong> Added by 103rd Amendment (2019) — up to 10% EWS reservation (upheld 3:2 in <em>Janhit Abhiyan v. Union of India, 2023</em>).</p>` },
+          { h: `Public Employment Reservations (Art. 16)`, b: `<p><strong>Art. 16(4):</strong> Reservation for backward classes inadequately represented. <strong>Art. 16(4A) (77th &amp; 85th Amendments):</strong> Promotion reservations with consequential seniority for SCs/STs, subject to quantifiable data of inadequacy and administrative efficiency (<em>M. Nagaraj, 2006</em>). <strong>Art. 16(4B) (81st Amendment):</strong> Carry-forward of unfilled backlog vacancies excluded from 50% cap. <strong>Art. 16(6):</strong> 10% EWS reservation in employment.</p>` }
+        ],
+        examples: `Excluding affluent ("creamy layer") OBC candidates from reservation benefits ensures affirmative action reaches genuinely disadvantaged families.`,
+        cases: `<ul class="clean-list"><li><strong>M.R. Balaji v. State of Mysore (1963):</strong> Generally capped reservations at 50%; caste alone cannot define backwardness.</li><li><strong>Indra Sawhney v. Union of India (1992):</strong> Upheld 27% OBC quota, imposed 50% ceiling, mandated OBC creamy layer exclusion, barred promotion quotas (later reversed via 77th Amend).</li><li><strong>M. Nagaraj (2006):</strong> Upheld 77th/81st/85th Amendments subject to inadequacy &amp; efficiency tests.</li><li><strong>Janhit Abhiyan (2023):</strong> Upheld 10% EWS quota (103rd Amendment).</li></ul>`,
+        examAnswer: `Articles 15 and 16 embody substantive equality, treating affirmative action not as a breach of equality but as its necessary fulfilment, balanced by the 50% rule, creamy layer exclusion, and efficiency under Art. 335.`,
+        revision: `1st Amend → 15(4); 77th/81st/85th → 16(4A)/(4B); 93rd → 15(5); 103rd → 15(6)/16(6) EWS. <em>Indra Sawhney</em>: 50% cap + Creamy Layer.`
+      },
+      {
+        id: `t15`, num: 15, priority: 2,
+        title: `Suspension of Fundamental Rights during Emergency`,
+        articles: `Articles 352, 358, 359 (44th Amendment Act, 1978)`,
+        simple: `During a National Emergency under Article 352, certain Fundamental Rights or their enforcement may be suspended — but after the 44th Amendment (1978), Articles 20 and 21 can never be suspended.`,
+        notes: [
+          { h: `Article 358 vs. Article 359`, b: `<table class="academic-table"><thead><tr><th>Feature</th><th>Article 358 (Art. 19 only)</th><th>Article 359 (Other FRs)</th></tr></thead><tbody><tr><td>Trigger</td><td>Automatic upon National Emergency on war or external aggression (NOT armed rebellion)</td><td>Requires specific Presidential Order</td></tr><tr><td>Effect</td><td>Suspends Art. 19 rights themselves</td><td>Suspends right to move court for enforcement</td></tr><tr><td>Exception</td><td>None for Art. 19 during external emergency</td><td><strong>Arts. 20 &amp; 21 can NEVER be suspended</strong> (44th Amend)</td></tr></tbody></table>` },
+          { h: `Historical Lesson: ADM Jabalpur to 44th Amendment`, b: `<p>During the 1975 Emergency, in <em>ADM Jabalpur v. Shivkant Shukla (1976)</em> (Habeas Corpus case), the SC majority ruled that Art. 21 could be suspended, leaving detainees without remedy (Justice H.R. Khanna gave a historic dissent). To prevent future abuse, the <strong>44th Amendment (1978)</strong> mandated that Arts. 20 and 21 are non-suspendable, and Art. 358 applies only to external emergencies. Later in <em>K.S. Puttaswamy (2017)</em>, the SC formally overruled <em>ADM Jabalpur</em>.</p>` }
+        ],
+        examples: `If an internal "armed rebellion" emergency is declared, Article 19 does not automatically stand suspended under Article 358.`,
+        cases: `<ul class="clean-list"><li><strong>ADM Jabalpur v. Shivkant Shukla (1976):</strong> Majority allowed suspension of Art. 21 (later overruled in <em>Puttaswamy, 2017</em>; Justice Khanna's dissent vindicated).</li><li><strong>Makhan Singh v. State of Punjab (1964):</strong> Clarified scope of Art. 359 Presidential Orders.</li></ul>`,
+        examAnswer: `Emergency powers temporarily restrict FRs to protect national survival, but the 44th Amendment ensures the core guarantees of life, liberty, and criminal justice (Arts. 20 and 21) remain inviolable at all times.`,
+        revision: `Art. 358 = auto-suspends Art. 19 (external emergency only). Art. 359 = Presidential Order for enforcement (never Arts. 20 &amp; 21). <em>ADM Jabalpur</em> overruled.`
+      },
+      {
+        id: `t16`, num: 16, priority: 3,
+        title: `Right to Education – Article 21A`,
+        articles: `Article 21A, Article 45, Article 51A(k) (86th Amendment, 2002)`,
+        simple: `Inserted by the 86th Constitutional Amendment Act, 2002, Article 21A makes free and compulsory education a Fundamental Right for all children aged 6 to 14 years.`,
+        notes: [
+          { h: `Constitutional Genesis &amp; Statutory Enforcement`, b: `<p>Originally Art. 45 (DPSP) directed the State to provide free education up to age 14 within 10 years. In <em>Mohini Jain (1992)</em> and <em>Unni Krishnan v. State of AP (1993)</em>, the SC read education up to age 14 into Art. 21. Parliament then enacted the <strong>86th Amendment (2002)</strong>: (1) inserted Art. 21A; (2) modified Art. 45 for early childhood care (0–6 years); (3) inserted Art. 51A(k). Parliament passed the <strong>Right of Children to Free and Compulsory Education (RTE) Act, 2009</strong> (effective 1 April 2010), reserving 25% private unaided seats for disadvantaged children.</p>` }
+        ],
+        examples: `A child aged 8 cannot be denied admission in a neighbourhood government school for lack of fees or transfer documents.`,
+        cases: `<ul class="clean-list"><li><strong>Unni Krishnan v. State of AP (1993):</strong> Elevated education up to 14 years to a Fundamental Right under Art. 21.</li><li><strong>Society for Unaided Private Schools of Rajasthan v. Union of India (2012):</strong> Upheld RTE Act's 25% quota in private unaided schools (excluding unaided minority schools).</li></ul>`,
+        examAnswer: `Article 21A is a positive Fundamental Right transforming basic schooling from an unenforceable DPSP into a legally guaranteed entitlement backed by the RTE Act, 2009.`,
+        revision: `86th Amend (2002): Art. 21A (6–14 yrs) + Art. 45 (0–6 yrs) + Art. 51A(k). Precedent: <em>Unni Krishnan</em>. Statute: RTE Act, 2009.`
+      },
+      {
+        id: `t17`, num: 17, priority: 3,
+        title: `Right to Property – Article 300A`,
+        articles: `Article 300A (formerly Arts. 19(1)(f) &amp; 31), 44th Amendment (1978)`,
+        simple: `Originally a Fundamental Right under Arts. 19(1)(f) and 31, the Right to Property was demoted by the 44th Amendment (1978) to a constitutional/legal right under Article 300A.`,
+        notes: [
+          { h: `Shift from Fundamental Right to Constitutional Right`, b: `<p>Repeated conflicts between land reform/acquisition laws and Art. 31 prompted the 1st, 4th, 17th, 25th, and finally <strong>44th Amendment (1978)</strong>, which omitted Arts. 19(1)(f) and 31 and inserted <strong>Article 300A</strong>: <em>"No person shall be deprived of his property save by authority of law."</em> Consequently, citizens cannot approach the SC directly under Art. 32 for property violations, though they can approach High Courts under Art. 226.</p>` }
+        ],
+        examples: `The State cannot forcibly seize a citizen's private land for a highway merely by an executive order without backing of a valid statute and fair compensation.`,
+        cases: `<ul class="clean-list"><li><strong>Jilubhai Nanbhai Khachar v. State of Gujarat (1995):</strong> Art. 300A is a constitutional right, not Basic Structure; "law" means enacted legislation, not executive fiat.</li><li><strong>Vidya Devi v. State of HP (2020):</strong> State cannot claim adverse possession over citizen's land without due process and compensation under Art. 300A.</li></ul>`,
+        examAnswer: `Though no longer a Fundamental Right, Article 300A protects both citizens and non-citizens against executive deprivation of property without statutory authority and fair procedure.`,
+        revision: `44th Amend (1978) shifted Property from Part III (19(1)(f)/31) to Part XII (Art. 300A). Remedy: Art. 226 (not Art. 32).`
+      },
+      {
+        id: `t18`, num: 18, priority: 3,
+        title: `Doctrine of Eclipse`,
+        articles: `Article 13(1)`,
+        simple: `Under the Doctrine of Eclipse, a pre-constitutional law inconsistent with Fundamental Rights is not dead ab initio; it becomes dormant ("eclipsed") and revives automatically if the constitutional conflict is later removed by amendment.`,
+        notes: [
+          { h: `Mechanism &amp; Pre- vs. Post-Constitutional Laws`, b: `<p>Derived from Art. 13(1): pre-1950 laws inconsistent with Part III remain valid for pre-1950 acts (<em>Keshavan Madhava Menon</em>) and are merely overshadowed after 1950. Once a constitutional amendment removes the conflict, the shadow lifts and the law becomes operative again without re-enactment. However, in <em>Deep Chand v. State of UP (1959)</em> and <em>Mahendra Lal Jaini (1962)</em>, the SC held the doctrine does <strong>not</strong> apply to post-constitutional laws [Art. 13(2)], which are void from inception.</p>` }
+        ],
+        examples: `A 1947 motor transport monopoly Act violated Art. 19(1)(g) in 1950, became eclipsed, and revived automatically after the 1st Amendment (1951) permitted State monopolies (<em>Bhikaji Narain</em>).`,
+        cases: `<ul class="clean-list"><li><strong>Bhikaji Narain Dhakras v. State of MP (1955):</strong> Originated Doctrine of Eclipse for Art. 13(1) pre-constitutional laws.</li><li><strong>Deep Chand v. State of UP (1959):</strong> Post-constitutional laws under Art. 13(2) are stillborn; cannot be revived by eclipse.</li></ul>`,
+        examAnswer: `The Doctrine of Eclipse prevents unnecessary legislative repeal by keeping inconsistent pre-constitutional laws dormant until constitutional amendment clears the conflict, though post-constitutional laws violating FRs remain void ab initio.`,
+        revision: `Art. 13(1) pre-constitutional laws only. Overshadowed, not dead (<em>Bhikaji Narain</em>). Does NOT apply to Art. 13(2) (<em>Deep Chand</em>).`
+      },
+      {
+        id: `t19`, num: 19, priority: 3,
+        title: `Doctrine of Severability`,
+        articles: `Article 13(1) and 13(2)`,
+        simple: `Under the Doctrine of Severability (Separability), when only a part of a statute violates Fundamental Rights, only that offending part is declared void ("to the extent of inconsistency"), while the valid remainder survives if separable.`,
+        notes: [
+          { h: `Rules of Severability (R.M.D.C. Test)`, b: `<p>Applies to both pre- and post-constitutional laws under Art. 13. The court asks: (1) Would the legislature have enacted the valid part without the invalid part? (2) If valid and invalid parts are inextricably mixed so they cannot stand independently, the whole Act falls; if separable, only the offending section is severed.</p>` }
+        ],
+        examples: `In <em>A.K. Gopalan</em>, Section 14 of the Preventive Detention Act (barring disclosure of detention grounds in court) was severed and struck down while the rest of the Act remained valid.`,
+        cases: `<ul class="clean-list"><li><strong>A.K. Gopalan v. State of Madras (1950):</strong> Severed Section 14 of the Preventive Detention Act.</li><li><strong>R.M.D. Chamarbaugwalla v. Union of India (1957):</strong> Laid down comprehensive principles of severability.</li><li><strong>Kihoto Hollohan v. Zachillhu (1992):</strong> Severed Para 7 of 10th Schedule barring judicial review while upholding the rest of the anti-defection law.</li></ul>`,
+        examAnswer: `Grounded in the phrase "to the extent of such inconsistency/contravention" in Art. 13, severability preserves legislative intent by excising only unconstitutional clauses unless the entire statute is inextricably tainted.`,
+        revision: `Art. 13(1) &amp; 13(2). Saves valid part if legislature would have enacted it independently. Cases: <em>Gopalan</em>, <em>RMDC</em>, <em>Kihoto Hollohan</em>.`
+      },
+      {
+        id: `t20`, num: 20, priority: 3,
+        title: `Rule of Law`,
+        articles: `Articles 13, 14, 21, 32, 226`,
+        simple: `Rule of Law means supremacy of regular law over arbitrary executive power, equality of all before ordinary courts, and protection of individual rights as part of the Basic Structure.`,
+        notes: [
+          { h: `Dicey's Formulation &amp; Indian Adaptation`, b: `<p>A.V. Dicey's three principles: (1) <strong>Supremacy of Law</strong> (no punishment except for distinct breach of law; absence of arbitrary power); (2) <strong>Equality before Law</strong> (subjection of all classes, including officials, to ordinary courts — Art. 14); (3) <strong>Predominance of Legal Spirit</strong> (rights flow from judicial decisions — modified in India where rights flow from a written Supreme Constitution enforced via Art. 13 &amp; Art. 32).</p>` }
+        ],
+        examples: `An executive authority cannot demolish a building or detain a citizen without clear statutory authority and fair procedure (<em>Maneka Gandhi</em>, <em>Olga Tellis</em>).`,
+        cases: `<ul class="clean-list"><li><strong>Kesavananda Bharati (1973):</strong> Recognised Rule of Law as part of Basic Structure.</li><li><strong>Indira Nehru Gandhi v. Raj Narain (1975):</strong> Struck down 39th Amendment clause putting PM's election beyond judicial scrutiny as violating Rule of Law.</li><li><strong>ADM Jabalpur (1976):</strong> Justice Khanna's dissent asserted Constitution itself embodies Rule of Law.</li></ul>`,
+        examAnswer: `India adapts Dicey's Rule of Law through constitutional supremacy, Art. 14 non-arbitrariness, Art. 21 fair procedure, and judicial review under Arts. 13 and 32, making it an unamendable Basic Structure feature.`,
+        revision: `Dicey: Supremacy of law + Equality + Legal spirit. India: Written Constitution + Art. 14 + Judicial Review = Basic Structure (<em>Kesavananda</em>, <em>Indira Gandhi</em>).`
+      },
+      {
+        id: `t21`, num: 21, priority: 3,
+        title: `Secularism`,
+        articles: `Preamble (42nd Amend), Articles 14, 15, 25–28, 44, 51A(e)`,
+        simple: `Indian secularism does not mean anti-religion or rigid separation like France; it means positive neutrality — the State has no official religion and accords equal respect, protection, and freedom to all faiths.`,
+        notes: [
+          { h: `Constitutional Architecture of Secularism`, b: `<p>Inserted explicitly into the Preamble by the 42nd Amendment (1976), secularism was already implicit in: equal citizenship regardless of religion (Arts. 14–16), individual &amp; group religious freedom (Arts. 25–26), ban on religious taxation (Art. 27), secular State-funded schools (Art. 28), and common brotherhood [Art. 51A(e)]. Unlike strict Western separation, the Indian State can intervene in secular/economic temple management or social reforms (e.g., abolishing untouchability or triple talaq).</p>` }
+        ],
+        examples: `Providing equal legal protection to all religious places while striking down discriminatory practices like triple talaq (<em>Shayara Bano</em>) or Sabarimala exclusion.`,
+        cases: `<ul class="clean-list"><li><strong>Kesavananda Bharati (1973):</strong> Secularism identified as Basic Structure.</li><li><strong>S.R. Bommai v. Union of India (1994):</strong> Reaffirmed secularism as Basic Structure; mixing religion with politics violates constitutional mandate and justifies Art. 356 action.</li><li><strong>Aruna Roy v. Union of India (2002):</strong> Secularism means <em>Sarva Dharma Sambhava</em> (equal respect for all religions).</li></ul>`,
+        examAnswer: `Indian secularism combines equal State respect for all religions (<em>Sarva Dharma Sambhava</em>) with constitutional reform of discriminatory religious customs, standing firmly as a Basic Structure pillar.`,
+        revision: `42nd Amend added "Secular" to Preamble. <em>Sarva Dharma Sambhava</em>. Basic Structure in <em>Kesavananda</em> &amp; <em>S.R. Bommai</em>.`
+      },
+      {
+        id: `t22`, num: 22, priority: 3,
+        title: `Parliamentary Form of Government`,
+        articles: `Articles 53, 74, 75, 79, 163, 164`,
+        simple: `India follows the British Westminster Parliamentary (Cabinet) model where the President is the nominal Head of State while the Prime Minister and Council of Ministers exercise real executive power, remaining collectively responsible to the Lok Sabha.`,
+        notes: [
+          { h: `Key Features vs. Presidential System`, b: `<ul class="clean-list"><li><strong>Dual Executive:</strong> Titular Head (President) vs. Real Executive (PM &amp; Cabinet).</li><li><strong>Executive inside Legislature:</strong> Ministers must be MPs (or become MPs within 6 months — Art. 75(5)).</li><li><strong>Collective Responsibility:</strong> Council of Ministers is collectively accountable to Lok Sabha (Art. 75(3)); a no-confidence motion removes the government.</li><li><strong>Parliamentary vs. Presidential:</strong> Presidential (USA) features strict separation of powers and fixed tenure; Parliamentary ensures executive-legislative coordination, quick lawmaking, and continuous accountability via Question Hour and opposition scrutiny.</li></ul>` }
+        ],
+        examples: `If the ruling coalition loses a Vote of Confidence in the Lok Sabha, the Prime Minister and Council of Ministers must resign.`,
+        cases: `<ul class="clean-list"><li><strong>Ram Jawaya Kapur v. State of Punjab (1955):</strong> Explained that the President is a formal constitutional head acting on ministerial advice under the Cabinet system.</li><li><strong>Shamsher Singh v. State of Punjab (1974):</strong> President/Governor must act on the aid and advice of Council of Ministers except in narrow discretionary spheres.</li></ul>`,
+        examAnswer: `The framers preferred the Parliamentary system over the Presidential model for daily executive accountability, political stability within a diverse society, and familiarity with representative institutions.`,
+        revision: `Westminster Cabinet model. Dual Executive (President titular, PM real). Collective responsibility to Lok Sabha (Art. 75(3)). <em>Ram Jawaya Kapur</em>, <em>Shamsher Singh</em>.`
+      },
+      {
+        id: `t23`, num: 23, priority: 3,
+        title: `Article 32 – Constitutional Remedies`,
+        articles: `Article 32, Article 226`,
+        simple: `Described by Dr. B.R. Ambedkar as the "heart and soul" of the Constitution, Article 32 makes the right to approach the Supreme Court for enforcing Fundamental Rights itself a Fundamental Right through five prerogative writs.`,
+        notes: [
+          { h: `The Five Writs under Articles 32 &amp; 226`, b: `<table class="academic-table"><thead><tr><th>Writ</th><th>Literal Meaning</th><th>Scope &amp; Target</th></tr></thead><tbody><tr><td><strong>Habeas Corpus</strong></td><td>To have the body of</td><td>Release of illegally detained person; against State &amp; private individuals.</td></tr><tr><td><strong>Mandamus</strong></td><td>We command</td><td>Compels public official/body to perform mandatory public duty; not against President/Governor/private party.</td></tr><tr><td><strong>Prohibition</strong></td><td>To forbid</td><td>Higher court stops lower court/tribunal exceeding jurisdiction (preventive).</td></tr><tr><td><strong>Certiorari</strong></td><td>To be certified</td><td>Quashes ultra vires orders of judicial, quasi-judicial, or administrative bodies (preventive &amp; curative).</td></tr><tr><td><strong>Quo Warranto</strong></td><td>By what authority</td><td>Inquires legality of holding a substantive public office; any interested person can file.</td></tr></tbody></table>` },
+          { h: `Nature of Supreme Court Jurisdiction`, b: `<p>SC has <strong>Original</strong> (direct access, no appeal needed), <strong>Wide</strong> (all writs/directions), and <strong>Not Exclusive</strong> (concurrent with High Courts under Art. 226, which is even wider as it covers legal rights too). Art. 32 is Basic Structure (<em>L. Chandra Kumar</em>).</p>` }
+        ],
+        examples: `If police detain a citizen unlawfully without producing them before a Magistrate within 24 hours, family members can seek a writ of Habeas Corpus.`,
+        cases: `<ul class="clean-list"><li><strong>Romesh Thappar (1950):</strong> Citizen can move SC directly under Art. 32 without exhausting HC under Art. 226 first.</li><li><strong>L. Chandra Kumar v. Union of India (1997):</strong> Judicial review under Arts. 32 and 226 is Basic Structure.</li></ul>`,
+        examAnswer: `Without an effective remedy, rights are mere declarations. Article 32 makes Fundamental Rights real by empowering the Supreme Court as their guarantor and protector through five flexible writs.`,
+        revision: `Ambedkar: "Heart &amp; Soul". 5 Writs: Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto. Art. 32 = FRs only; Art. 226 = FRs + legal rights.`
+      },
+      {
+        id: `t24`, num: 24, priority: 3,
+        title: `Right against Exploitation – Articles 23 and 24`,
+        articles: `Articles 23 and 24`,
+        simple: `Articles 23 and 24 prohibit human trafficking, begar (forced unpaid labour), bonded labour, and employment of children below 14 years in factories, mines, or hazardous occupations — enforceable even against private individuals.`,
+        notes: [
+          { h: `Article 23: Trafficking &amp; Forced Labour`, b: `<p>Prohibits traffic in human beings, <em>begar</em>, and other forms of forced labour (including bonded labour and underpaid work coerced by economic distress). Under <strong>Art. 23(2)</strong>, the State may impose compulsory service for public purposes (defence, disaster relief) without discriminating on religion, race, caste, or class. Enforced via Bonded Labour System (Abolition) Act 1976, Immoral Traffic (Prevention) Act 1956, and Minimum Wages Act 1948.</p>` },
+          { h: `Article 24: Prohibition of Child Labour`, b: `<p>Bars employment of children below age 14 in any factory, mine, or hazardous employment (such as construction or fireworks). Complemented by the Child Labour (Prohibition and Regulation) Act 1986, Factories Act 1948, and Mines Act 1952.</p>` }
+        ],
+        examples: `Paying construction workers less than statutory minimum wages constitutes "forced labour" coerced by poverty under Article 23 (<em>PUDR v. Union of India</em>).`,
+        cases: `<ul class="clean-list"><li><strong>PUDR v. Union of India (1982) (Asiad Workers Case):</strong> "Forced labour" includes economic coercion (paying less than minimum wage); construction is hazardous under Art. 24.</li><li><strong>Deena v. Union of India (1983):</strong> Prisoners cannot be forced to work without fair wages.</li><li><strong>M.C. Mehta v. State of TN (1996):</strong> Banned child labour in Sivakasi fireworks, mandated rehabilitation fund.</li></ul>`,
+        examAnswer: `Articles 23 and 24 uphold human dignity and childhood by banning physical and economic coercion, applying horizontally against both State and private exploiters.`,
+        revision: `Horizontal rights (State + Private). Art. 23: trafficking + begar + economic coercion (<em>PUDR</em>). Art. 24: no child &lt;14 in hazardous work (<em>M.C. Mehta</em>).`
+      },
+      {
+        id: `t25`, num: 25, priority: 3,
+        title: `Freedom of Press`,
+        articles: `Article 19(1)(a), Article 19(2)`,
+        simple: `Though not separately named in the Constitution, Freedom of the Press is an integral part of Freedom of Speech and Expression under Article 19(1)(a), protecting print, broadcast, and digital journalism from pre-censorship and arbitrary curbs.`,
+        notes: [
+          { h: `Implicit Protection &amp; Dimensions`, b: `<p>Dr. Ambedkar clarified in the Constituent Assembly that the press needs no separate mention because journalists enjoy the same Art. 19(1)(a) freedom as citizens. Courts have protected: (1) freedom from pre-censorship; (2) freedom of circulation and page volume; (3) freedom from discriminatory taxation or newsprint quotas; and (4) right to gather and publish information in public interest, subject strictly to Art. 19(2) grounds.</p>` }
+        ],
+        examples: `Government orders capping newspaper pages or restricting newsprint imports to curb circulation violate Art. 19(1)(a) even if framed as economic regulations.`,
+        cases: `<ul class="clean-list"><li><strong>Romesh Thappar v. State of Madras (1950):</strong> Struck down ban on entry/circulation of "Cross Roads" journal; press freedom is foundation of democracy.</li><li><strong>Brij Bhushan v. State of Delhi (1950):</strong> Pre-censorship of "Organiser" weekly held unconstitutional.</li><li><strong>Bennett Coleman &amp; Co. v. Union of India (1972):</strong> 10-page newsprint cap struck down; freedom includes both content and volume/circulation.</li><li><strong>Indian Express Newspapers v. Union of India (1985):</strong> Excessive customs duty on newsprint invalid if it burdens press survival.</li></ul>`,
+        examAnswer: `As the fourth pillar of democracy, Freedom of the Press derives full constitutional shelter under Art. 19(1)(a) against pre-censorship, circulation limits, and indirect fiscal burdens, restricted only on Art. 19(2) grounds.`,
+        revision: `Implicit in Art. 19(1)(a). No pre-censorship (<em>Brij Bhushan</em>), free circulation (<em>Romesh Thappar</em>, <em>Bennett Coleman</em>), no punitive tax (<em>Indian Express</em>).`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: QUESTION BANKS (4 MARKS, 10 MARKS, 20 MARKS)
+    // =========================================================================
+    const Q4_BANK = [
+      {
+        id: `q4-1`,
+        q: `Write a short note on the Preamble to the Indian Constitution.`,
+        a: `A Preamble is an introductory statement explaining the philosophy, source, and goals of the Constitution. Modelled on Jawaharlal Nehru's Objectives Resolution (22 Jan 1947), the Indian Preamble declares that ultimate sovereignty rests with "We, the People of India" and sets 26 November 1949 as its adoption date. It defines India as a Sovereign, Socialist, Secular, Democratic Republic committed to Justice (social, economic, political), Liberty, Equality, and Fraternity. Originally, in <em>In re Berubari Union (1960)</em>, the Supreme Court held the Preamble was not part of the Constitution. However, a 13-judge Bench in <em>Kesavananda Bharati (1973)</em> overruled this, holding that the Preamble is an integral part of the Constitution, aids statutory interpretation, and is amendable under Article 368 without altering its Basic Structure. The 42nd Amendment (1976) inserted "Socialist", "Secular", and "Integrity".`
+      },
+      {
+        id: `q4-2`,
+        q: `Explain Fundamental Duties under Article 51A.`,
+        a: `Fundamental Duties were not in the original 1950 Constitution. On the recommendation of the Swaran Singh Committee, the 42nd Constitutional Amendment Act, 1976 inserted Part IV-A (Article 51A) containing ten duties for Indian citizens; an eleventh duty [Article 51A(k)] obligating parents or guardians to provide educational opportunities to children aged 6–14 was added by the 86th Amendment Act, 2002. Key duties include abiding by the Constitution, respecting the National Flag and Anthem, defending India, promoting harmony, renouncing practices derogatory to women's dignity, protecting the natural environment, developing scientific temper, and safeguarding public property. Though not directly enforceable by writs, Parliament enforces several duties through penal laws. In <em>AIIMS Students' Union v. AIIMS (2001)</em>, the Supreme Court held Fundamental Duties are as important as Fundamental Rights and guide judicial interpretation.`
+      },
+      {
+        id: `q4-3`,
+        q: `What is meant by Federalism? Is India truly federal?`,
+        a: `Federalism is a constitutional system dividing governmental powers between a central authority and regional units so that each operates independently within its own sphere. Under Prof. K.C. Wheare's test, a federal Constitution requires dual polity, written supremacy, rigid amendment rules, distribution of powers, and an independent judiciary. India satisfies all these via the Seventh Schedule, Article 368, and the Supreme Court (Art. 131). However, unitary features—such as Presidential appointment of Governors (Art. 155), Parliament's power to alter State boundaries (Art. 3) or legislate on State subjects (Art. 249), and Emergency provisions (Arts. 352–360)—led Prof. Wheare to call India "quasi-federal". Yet, Dr. Ambedkar insisted it is fundamentally federal in normal times, and in <em>S.R. Bommai v. Union of India (1994)</em>, the Supreme Court declared federalism a part of the Basic Structure.`
+      },
+      {
+        id: `q4-4`,
+        q: `Explain protection against Double Jeopardy and Self-incrimination under Article 20.`,
+        a: `Article 20 provides crucial criminal justice safeguards to every person, remaining non-suspendable even during Emergency. Article 20(2) guarantees protection against Double Jeopardy: "No person shall be prosecuted and punished for the same offence more than once." In <em>Maqbool Hussain v. State of Bombay (1953)</em>, the Supreme Court clarified that both prosecution and punishment before a judicial court or tribunal are necessary; departmental or customs proceedings do not bar a subsequent criminal trial. Article 20(3) protects against Self-incrimination: "No person accused of any offence shall be compelled to be a witness against himself." It bars coerced oral or documentary testimony (<em>M.P. Sharma</em>) and involuntary narco-analysis (<em>Selvi</em>), but does not prevent obtaining fingerprints, handwriting samples, or physical identification evidence (<em>Kathi Kalu Oghad, 1961</em>).`
+      },
+      {
+        id: `q4-5`,
+        q: `Write a short note on Right to Education (Article 21A).`,
+        a: `Article 21A was inserted into Part III by the 86th Constitutional Amendment Act, 2002, elevating elementary education to a Fundamental Right. It mandates that the State shall provide free and compulsory education to all children between the ages of six and fourteen years in such manner as the State may by law determine. Its judicial foundation was laid in <em>Mohini Jain (1992)</em> and <em>Unni Krishnan v. State of Andhra Pradesh (1993)</em>, where the Supreme Court read the right to education up to age 14 into Article 21 (Right to Life). Simultaneously, the 86th Amendment modified Article 45 (early childhood care below age 6) and added Article 51A(k) as a parental Fundamental Duty. Parliament operationalised Article 21A through the Right of Children to Free and Compulsory Education (RTE) Act, 2009.`
+      },
+      {
+        id: `q4-6`,
+        q: `What is Public Interest Litigation (PIL)? State its importance.`,
+        a: `Public Interest Litigation (PIL) means litigation initiated in a court of law for enforcing public interest or the rights of vulnerable groups, rather than private personal claims. Developed in India by Justices P.N. Bhagwati and V.R. Krishna Iyer, PIL relaxed the strict rule of <em>locus standi</em>: in <em>S.P. Gupta v. Union of India (1981)</em>, the Supreme Court ruled that any public-spirited individual or organisation acting bona fide can move the Supreme Court (Art. 32) or High Courts (Art. 226) on behalf of disadvantaged people unable to access courts due to poverty or ignorance. In <em>Bandhua Mukti Morcha (1984)</em>, even a letter was treated as a writ petition. PIL is vital because it democratised justice, enforced bonded labour abolition, prison reform, and environmental protection under Article 21, and ensured executive accountability.`
+      },
+      {
+        id: `q4-7`,
+        q: `Why did Dr. Ambedkar call Article 32 the "Heart and Soul" of the Constitution?`,
+        a: `Article 32 guarantees the Right to Constitutional Remedies by making the right to move the Supreme Court for enforcement of Fundamental Rights itself a Fundamental Right. Dr. B.R. Ambedkar described it as the "heart and soul" of the Constitution because rights without an effective enforcement mechanism are mere paper promises. Under Article 32(2), the Supreme Court exercises original and wide jurisdiction to issue directions, orders, or five prerogative writs—Habeas Corpus, Mandamus, Prohibition, Certiorari, and Quo Warranto—whenever a Fundamental Right is infringed. Citizens may approach the Supreme Court directly without first exhausting High Court remedies under Article 226 (<em>Romesh Thappar, 1950</em>). Further, the Supreme Court has held judicial review under Article 32 to be an unamendable Basic Structure feature of the Constitution.`
+      },
+      {
+        id: `q4-8`,
+        q: `Explain the Doctrine of Eclipse.`,
+        a: `The Doctrine of Eclipse stems from Article 13(1), which states that pre-constitutional laws inconsistent with Fundamental Rights are void to the extent of inconsistency. In <em>Bhikaji Narain Dhakras v. State of Madhya Pradesh (1955)</em>, the Supreme Court held that such pre-1950 laws are not dead from inception (void ab initio); instead, they become dormant or "eclipsed" by the shadow of Fundamental Rights. They remain valid for pre-1950 transactions (<em>Keshavan Madhava Menon, 1951</em>) and automatically revive if a subsequent constitutional amendment removes the conflict. For example, a pre-1950 motor transport monopoly law revived after the 1st Amendment (1951) validated State monopolies under Article 19(6). However, in <em>Deep Chand v. State of UP (1959)</em>, the Court clarified that post-constitutional laws under Article 13(2) are void ab initio and cannot be revived by eclipse.`
+      },
+      {
+        id: `q4-9`,
+        q: `Explain the Doctrine of Severability.`,
+        a: `The Doctrine of Severability (or Separability) is rooted in the words "to the extent of such inconsistency" in Article 13(1) and "to the extent of the contravention" in Article 13(2). It applies to both pre-constitutional and post-constitutional statutes. Under this doctrine, if only one or more provisions of an enactment violate Fundamental Rights, the courts do not strike down the entire statute if the unconstitutional part can be separated from the valid remainder. As established in <em>A.K. Gopalan v. State of Madras (1950)</em>—where Section 14 of the Preventive Detention Act was invalidated while the rest survived—and refined in <em>R.M.D.C. v. Union of India (1957)</em>, the test is whether the legislature would have enacted the valid part independently. If the valid and invalid provisions are inextricably interwoven, the entire Act fails.`
+      },
+      {
+        id: `q4-10`,
+        q: `Define Secularism under the Indian Constitution.`,
+        a: `Secularism in India means that the State has no official religion and accords equal respect, neutrality, and protection to all religions (<em>Sarva Dharma Sambhava</em>). Although the word "Secular" was formally inserted into the Preamble by the 42nd Amendment Act, 1976, secular values were embedded from 1950 through Articles 14–16 (non-discrimination on religious grounds), Articles 25–26 (individual and denominational religious freedom), Article 27 (prohibition on religious taxes), and Article 28 (bar on religious instruction in wholly State-funded institutions). Unlike strict Western church-state separation, Indian secularism permits State regulation of secular aspects of religious practices and social reform (Article 25(2)). In <em>Kesavananda Bharati (1973)</em> and <em>S.R. Bommai v. Union of India (1994)</em>, the Supreme Court declared secularism to be an inviolable part of the Basic Structure.`
+      },
+      {
+        id: `q4-11`,
+        q: `Explain the present constitutional status of Right to Property (Article 300A).`,
+        a: `Originally, the Right to Property was a Fundamental Right guaranteed under Articles 19(1)(f) and 31 of Part III. However, frequent judicial invalidation of land reforms and nationalisation laws led Parliament to enact the 44th Constitutional Amendment Act, 1978, which deleted Articles 19(1)(f) and 31 and inserted Article 300A in Part XII. Article 300A states: "No person shall be deprived of his property save by authority of law." Thus, Right to Property is now a constitutional and legal right, not a Fundamental Right. Consequently, an aggrieved person cannot directly move the Supreme Court under Article 32, though they can approach High Courts under Article 226. As affirmed in <em>Jilubhai Nanbhai Khachar (1995)</em> and <em>Vidya Devi (2020)</em>, property cannot be taken by mere executive order without valid statutory authority and due process.`
+      }
+    ];
+
+    const Q10_BANK = [
+      {
+        id: `q10-1`,
+        q: `Discuss the meaning of "State" under Article 12 with leading cases. Is BCCI or Judiciary a State?`,
+        a: `<p>Article 12 defines "State" for Part III (and Part IV via Art. 36) to determine against whom Fundamental Rights can be enforced. It includes four categories: (1) Government and Parliament of India; (2) Government and Legislature of each State; (3) All local authorities (municipalities, panchayats, district boards — <em>Mohammed Yasin v. Town Area Committee</em>); and (4) All "other authorities" within India's territory or under Government control.</p>
+        <p><strong>Evolution of "Other Authorities":</strong> Initially restricted by <em>ejusdem generis</em>, the Supreme Court broadened the term in <em>Ujjain Bai v. State of UP</em> and <em>Rajasthan Electricity Board v. Mohan Lal (1967)</em> to cover statutory bodies performing public functions. In <em>Sukhdev Singh v. Bhagatram (1975)</em>, ONGC, LIC, and IFC were held to be State. In <em>Ramana Dayaram Shetty v. IAAI (1979)</em> and <em>Ajay Hasia v. Khalid Mujib (1981)</em>, the Court formulated the "instrumentality or agency" tests: government share capital, deep financial assistance, monopoly status, deep and pervasive state control, and public nature of functions. In <em>Pradeep Kumar Biswas v. IICB (2002)</em>, a 7-judge Bench consolidated this into financial, functional, and administrative domination by government.</p>
+        <p><strong>Status of BCCI &amp; Judiciary:</strong> In <em>Zee Telefilms v. Union of India (2005)</em>, the SC held BCCI is <strong>not</strong> "State" under Art. 12 because it is neither created by statute nor financially/administratively controlled by the government (though amenable to Art. 226 for public functions). Regarding the <strong>Judiciary</strong>, in <em>Naresh Shridhar Mirajkar (1967)</em> and <em>R.S. Nayak v. A.R. Antulay (1984)</em>, the SC held judicial decisions of courts are not "State" actions under Art. 12, though courts remain bound by the Constitution and administrative/rule-making acts of courts are subject to Art. 12.</p>`
+      },
+      {
+        id: `q10-2`,
+        q: `Explain Article 13 and the Doctrines of Severability, Eclipse, and Waiver.`,
+        a: `<p>Article 13 serves as the constitutional shield for Fundamental Rights and establishes the textual basis of <strong>judicial review</strong>. Clause (1) voids pre-constitutional laws inconsistent with Part III to the extent of inconsistency, operating prospectively from 26 Jan 1950 (<em>Keshavan Madhava Menon, 1951</em>). Clause (2) forbids the State from making new laws abridging Fundamental Rights. Clause (3) defines "law" broadly (ordinances, rules, bye-laws, notifications, customs with force of law), and post-<em>Sabarimala (2018)</em>, personal customs infringing FRs are reviewable. Clause (4) exempts Art. 368 amendments, though <em>Kesavananda Bharati (1973)</em> subjected them to Basic Structure review.</p>
+        <p><strong>Three Key Doctrines:</strong> (1) <strong>Doctrine of Severability:</strong> Under Arts. 13(1) and 13(2), only the unconstitutional portion of a statute is void if separable from valid parts (<em>A.K. Gopalan, 1950</em> — Section 14 severed; <em>R.M.D.C., 1957</em>). (2) <strong>Doctrine of Eclipse:</strong> Pre-constitutional laws inconsistent with FRs remain dormant ("eclipsed"), not dead ab initio, and automatically revive if a constitutional amendment removes the conflict (<em>Bhikaji Narain v. State of MP, 1955</em>). Does not apply to post-constitutional laws (<em>Deep Chand, 1959</em>). (3) <strong>Doctrine of Waiver:</strong> Unlike US law, Fundamental Rights in India cannot be waived by an individual because Part III protects public policy and collective constitutional values (<em>Basheshar Nath v. CIT, 1958</em>; <em>Olga Tellis, 1985</em>).</p>`
+      },
+      {
+        id: `q10-3`,
+        q: `Discuss Article 15 — Prohibition of Discrimination and Special Provisions for Backward Classes &amp; EWS.`,
+        a: `<p>Article 15, available only to citizens, operationalises equality by banning discrimination on five specific grounds: <strong>religion, race, caste, sex, or place of birth</strong>. Note that "residence" is not a prohibited ground under Art. 15(1) (<em>D.P. Joshi v. State of Madhya Bharat</em>), though pure residence barriers must still satisfy Art. 14.</p>
+        <p><strong>Clauses (1) &amp; (2):</strong> Clause (1) binds the State against discrimination in public jobs, education, or services. Clause (2) acts horizontally against both State and private individuals, prohibiting discrimination in access to shops, hotels, restaurants, entertainment places, wells, tanks, and public roads.</p>
+        <p><strong>Enabling Clauses for Substantive Equality:</strong> Clause (3) empowers special provisions for <strong>women and children</strong> (e.g., maternity benefits, reserved seats). Clause (4), added by the 1st Amendment (1951) after <em>Champakam Dorairajan (1951)</em> struck down caste-based college quotas, allows special provisions for SEBCs, SCs, and STs (subject to 50% limit in <em>Balaji v. Mysore, 1963</em>; rural poverty alone insufficient in <em>UP v. Pradeep Tandon, 1974</em>). Clause (5) (93rd Amendment) extends quotas to private aided/unaided colleges excluding Art. 30 minority institutions. Clause (6) (103rd Amendment, 2019) enables up to 10% reservation for <strong>Economically Weaker Sections (EWS)</strong> outside SC/ST/OBC categories, upheld 3:2 in <em>Janhit Abhiyan v. Union of India (2023)</em>.</p>`
+      },
+      {
+        id: `q10-4`,
+        q: `Explain Equality of Opportunity in Public Employment under Article 16 and Reservation Jurisprudence.`,
+        a: `<p>Article 16 guarantees equal opportunity in State employment exclusively to citizens. Clause (1) ensures equality of opportunity in appointments, while Clause (2) prohibits discrimination solely on religion, race, caste, sex, descent, place of birth, or residence.</p>
+        <p><strong>Exceptions &amp; Affirmative Action:</strong> Clause (3) allows Parliament to prescribe State residence requirements for certain posts. Clause (4) empowers the State to reserve posts for any backward class inadequately represented in State services. Clause (5) permits religious office requirements in religious institutions.</p>
+        <p><strong>Landmark Evolution:</strong> In <em>Indra Sawhney v. Union of India (1992)</em>, a 9-judge Bench upheld 27% OBC reservation, fixed a general <strong>50% ceiling</strong>, mandated exclusion of the OBC <strong>creamy layer</strong>, and held Art. 16(4) did not permit promotion quotas. Parliament responded with: (1) <strong>77th Amendment (1995)</strong> adding Art. 16(4A) for SC/ST promotion quotas; (2) <strong>81st Amendment (2000)</strong> adding Art. 16(4B) excluding backlog vacancies from the 50% cap; and (3) <strong>85th Amendment (2001)</strong> granting consequential seniority. In <em>M. Nagaraj v. Union of India (2006)</em>, the SC upheld these amendments provided the State demonstrates backwardness, inadequate representation, and maintenance of administrative efficiency (Art. 335). Finally, the <strong>103rd Amendment (2019)</strong> added Art. 16(6) for 10% EWS reservation.</p>`
+      },
+      {
+        id: `q10-5`,
+        q: `Discuss Constitutional Safeguards available to Arrested Persons and Preventive Detention under Article 22.`,
+        a: `<p>Article 22 balances individual liberty with state security by prescribing distinct rules for punitive arrests (Clauses 1–2) and preventive detention (Clauses 3–7).</p>
+        <p><strong>Safeguards for Ordinary Arrests [Arts. 22(1)–(2)]:</strong> Every arrested person has four rights: (1) right to be informed promptly of the grounds of arrest in a comprehensible manner; (2) right to consult and be defended by a legal practitioner of choice; (3) right to be produced before the nearest Magistrate within <strong>24 hours</strong> (excluding travel time); and (4) no detention beyond 24 hours without Magistrate's judicial authority.</p>
+        <p><strong>Exceptions &amp; Preventive Detention [Arts. 22(3)–(7)]:</strong> Clause (3) excludes enemy aliens and persons detained under preventive detention laws from Clauses (1)–(2). To prevent executive abuse of detention without trial, Clauses (4)–(7) impose strict checks: (a) detention cannot exceed <strong>3 months</strong> unless an Advisory Board (qualified as High Court judges) certifies sufficient cause [22(4)]; (b) detaining authority must communicate grounds promptly and afford an earliest opportunity to make representation [22(5)]; (c) facts against public interest may be withheld [22(6)]; and (d) Parliament may prescribe classes/maximum periods exceeding 3 months without Advisory Board opinion [22(7)]. Judicial review strictly enforces procedural compliance under Art. 22(5).</p>`
+      },
+      {
+        id: `q10-6`,
+        q: `Explain Right to Freedom of Religion (Articles 25–28) and the Doctrine of Essentiality.`,
+        a: `<p>Articles 25 to 28 operationalise India's secular model for both citizens and non-citizens. <strong>Article 25(1)</strong> guarantees freedom of conscience and the right to freely profess, practise, and propagate religion, subject to public order, morality, health, and other Fundamental Rights. Under <strong>Art. 25(2)</strong>, the State may regulate secular (economic, financial, political) activities linked to religion and enact social welfare reforms, including opening Hindu public temples to all sections. <strong>Article 26</strong> grants religious denominations autonomy to establish charitable institutions, manage religious affairs, and acquire/administer property. <strong>Article 27</strong> bars taxes dedicated to promoting any particular religion, and <strong>Article 28</strong> bars religious instruction in wholly State-funded schools.</p>
+        <p><strong>Doctrine of Essentiality:</strong> Originating in <em>Commissioner, HRE v. Shirur Mutt (1954)</em>, the Supreme Court held that "religion" encompasses not just beliefs but rituals integral to the faith. In <em>Durgah Committee v. Syed Hussain Ali (1961)</em>, the Court narrowed protection to <em>essential and integral</em> practices rather than superstitious accretions. Thus, cow sacrifice on Bakr-Id (<em>Mohd. Hanif Quareshi, 1958</em>) and public Tandava dance with lethal weapons (<em>Acharya Jagdishwaranand, 1984</em>) were held non-essential. In <em>Sabarimala (2018)</em>, excluding women aged 10–50 was struck down as violating equality and religious freedom under Arts. 14, 15, and 25.</p>`
+      },
+      {
+        id: `q10-7`,
+        q: `Distinguish between Parliamentary and Presidential Forms of Government.`,
+        a: `<p>Representative democracies broadly adopt either the Parliamentary (Cabinet) system or the Presidential system. India follows the British Parliamentary model at both Union (Arts. 74–75) and State (Arts. 163–164) levels.</p>
+        <p><strong>Key Differences:</strong> (1) <em>Executive Structure:</em> Parliamentary has a dual executive — titular Head of State (President) and real executive (Prime Minister &amp; Council of Ministers); Presidential vests both ceremonial and real powers in one directly/electorally chosen President. (2) <em>Separation of Powers:</em> In Parliamentary systems, executive and legislature are fused (Ministers must be MPs within 6 months); Presidential systems enforce strict separation — Cabinet experts are not legislators. (3) <em>Tenure &amp; Accountability:</em> The PM holds office only while enjoying Lok Sabha confidence and faces daily questioning and no-confidence motions; a Presidential executive has a fixed tenure and cannot be removed except by impeachment. (4) <em>Dissolution:</em> The lower house can be dissolved prematurely in a Parliamentary system, unlike fixed legislative terms in Presidential systems.</p>
+        <p><strong>Merits &amp; Demerits:</strong> Parliamentary governance promotes legislative-executive harmony, prevents dictatorship, and ensures continuous accountability, though coalition politics can cause instability. Presidential governance offers stability and expert cabinets, but risks executive-legislative deadlock. As affirmed in <em>Ram Jawaya Kapur (1955)</em>, India chose Parliamentary accountability as best suited to its plural democracy.</p>`
+      },
+      {
+        id: `q10-8`,
+        q: `Discuss the five Constitutional Writs under Articles 32 and 226.`,
+        a: `<p>Borrowed from English Prerogative Writs, India empowers the Supreme Court (Art. 32, for Fundamental Rights) and High Courts (Art. 226, for Fundamental and other legal rights) to issue five writs protecting liberty and rule of law:</p>
+        <ol class="clean-list"><li><strong>Habeas Corpus ("to have the body of"):</strong> Commands a detaining authority or private individual to produce a detained person before the court to verify legality of detention. Not issued if detention is by a competent court or lawful.</li><li><strong>Mandamus ("we command"):</strong> Directs a public official, corporation, or inferior tribunal to perform a mandatory statutory/public duty they refused or failed to execute. Not issued against private individuals, discretionary duties, or the President/Governors.</li><li><strong>Prohibition ("to forbid"):</strong> Issued by a higher court to a lower court or quasi-judicial tribunal to prevent it from exceeding jurisdiction or violating natural justice. Purely preventive; directs inactivity.</li><li><strong>Certiorari ("to be certified"):</strong> Issued to quash an ultra vires order already passed by a judicial, quasi-judicial, or administrative body on grounds of lack/excess of jurisdiction or error of law apparent on record. Both preventive and curative.</li><li><strong>Quo Warranto ("by what authority"):</strong> Inquiries into the legality of a person's claim to a substantive, permanent public office created by statute or Constitution. Any interested citizen may seek it, preventing illegal usurpation of office.</li></ol>`
+      }
+    ];
+
+    const Q20_BANK = [
+      {
+        id: `q20-1`,
+        q: `Critically examine the nature of the Indian Constitution: "India is federal in form but unitary in spirit."`,
+        a: `<p><strong>1. Introduction:</strong> Constitutional scholars divide modern Constitutions into unitary (where powers are centralised in a single national government and provinces act as subordinate agents) and federal (where sovereign powers are constitutionally divided between central and regional governments, each operating independently within its sphere). Evaluating whether India is truly federal, unitary, or quasi-federal requires testing its provisions against Prof. K.C. Wheare's federal principle and Supreme Court jurisprudence.</p>
+        <p><strong>2. Essential Federal Features of the Indian Constitution:</strong> Under Prof. Wheare's classic formulation, a federal Constitution possesses five core traits, all present in India: (a) <em>Dual Polity:</em> The Constitution establishes a double government structure — the Union at the Centre and States at the regional level, each exercising autonomous executive and legislative authority. (b) <em>Distribution of Powers:</em> The Seventh Schedule divides legislative competence cleanly into the Union List (national defence, foreign affairs, currency), State List (police, public health, agriculture), and Concurrent List (criminal law, contracts, education), with Union supremacy under Art. 254 on repugnancy. (c) <em>Written &amp; Supreme Constitution:</em> The Constitution is the supreme law of the land, binding both Union and State organs equally. (d) <em>Rigidity:</em> Provisions affecting federal balance (e.g., Seventh Schedule, Presidential election, Supreme Court powers, Art. 368 itself) cannot be amended unilaterally by Parliament; they require a special majority plus ratification by at least half of the State Legislatures. (e) <em>Independent Judiciary:</em> Article 131 vests original, exclusive jurisdiction in the Supreme Court to adjudicate disputes between the Union and States or between States inter se.</p>
+        <p><strong>3. Unitary and Centralising Features:</strong> Despite this federal architecture, critics highlight substantial deviations favouring the Centre: (a) <em>Appointment &amp; Role of Governor (Arts. 155–156, 200):</em> Governors are appointed by and hold office during the pleasure of the President, and can reserve certain State Bills for Presidential assent/veto. (b) <em>Parliament's Power over State List (Art. 249):</em> If the Rajya Sabha passes a resolution by 2/3rd majority declaring a State subject of national interest, Parliament gains legislative competence for one year. However, since the Rajya Sabha represents the States, this operates as a consensual federal adjustment. (c) <em>Territorial Adjustment (Art. 3):</em> Parliament may form new States or alter boundaries and names of existing States without State consent, reflecting historical necessity during post-independence integration of princely states. (d) <em>Emergency Provisions (Arts. 352, 356, 360):</em> During National Emergency (Art. 352), Parliament can legislate on State List items and the Centre can issue binding executive directions (Art. 256) and alter revenue distribution (Arts. 268–279). Under President's Rule (Art. 356), the Union may assume State executive and legislative powers upon failure of constitutional machinery. (e) <em>Single Citizenship, Integrated Judiciary, and All-India Services:</em> Unlike the USA, India has single citizenship and a unified court hierarchy.</p>
+        <p><strong>4. Scholarly Views and Judicial Interpretation:</strong> Prof. Wheare described the Indian Constitution as <em>"quasi-federal"</em> — a unitary state with subsidiary federal features. Sir Ivor Jennings called it a <em>"federation with a strong centralising tendency"</em>, while Granville Austin characterised it as <em>"co-operative federalism"</em>. Responding to critics in the Constituent Assembly, Dr. B.R. Ambedkar defended the design: <em>"Our Constitution, notwithstanding the many provisions whereby the Centre has been given powers to override the Provinces, nonetheless is a Federal Constitution"</em>, explaining that central override activates only in emergencies while normal-time federalism remains intact. In <em>S.R. Bommai v. Union of India (1994)</em>, a 9-judge Bench conclusively settled the debate by declaring that <strong>federalism is part of the Basic Structure</strong> of the Constitution, meaning States are not mere appendages of the Centre and Art. 356 dismissals are strictly subject to judicial review.</p>
+        <p><strong>5. Conclusion:</strong> The Indian Constitution is neither a rigid dual-sovereignty federation like the USA nor a unitary state like the UK. It is a pragmatic, flexible federal Constitution with built-in unifying safeguards tailored to India's diversity and historical realities—federal in normal times, capable of unified action in national crises.</p>`
+      },
+      {
+        id: `q20-2`,
+        q: `Trace the judicial evolution and expanding horizons of Article 21 (Right to Life and Personal Liberty).`,
+        a: `<p><strong>1. Introduction:</strong> Article 21 of the Constitution declares: <em>"No person shall be deprived of his life or personal liberty except according to procedure established by law."</em> Inspired by Magna Carta (1215), the US 5th/14th Amendments, and the UDHR (1948), Article 21 protects both citizens and non-citizens. Over seven decades, Supreme Court jurisprudence transformed this brief negative guarantee from a narrow procedural shield into the most dynamic reservoir of human rights in India.</p>
+        <p><strong>2. Initial Narrow Interpretation — A.K. Gopalan Case (1950):</strong> In <em>A.K. Gopalan v. State of Madras (1950)</em>, challenging the Preventive Detention Act, the Supreme Court adopted a strict positivist reading. It held that: (a) the framers deliberately chose "procedure established by law" over American "due process of law", meaning any procedure enacted by a competent legislature sufficed regardless of harshness or unfairness; (b) "personal liberty" meant merely freedom from physical restraint; and (c) Articles 19, 21, and 22 were mutually exclusive silos. Justice Fazl Ali's solitary dissent argued that "procedure" implied natural justice.</p>
+        <p><strong>3. The Paradigm Shift — Maneka Gandhi Case (1978):</strong> After <em>Kharak Singh (1963)</em> and <em>R.C. Cooper (1970)</em> began eroding the silo theory, <em>Maneka Gandhi v. Union of India (1978)</em> marked a constitutional revolution. When the government impounded Maneka Gandhi's passport without giving reasons or hearing, a 7-judge Bench overruled <em>Gopalan</em> and propounded the <strong>Golden Triangle doctrine</strong>: Articles 14, 19, and 21 are interconnected, not isolated. Any law depriving life or personal liberty must satisfy all three articles. Crucially, "procedure established by law" must be <strong>"fair, just, and reasonable"</strong>, not arbitrary, fanciful, or oppressive—thereby reading substantive due process into Indian constitutional law.</p>
+        <p><strong>4. Expanding Horizons of "Life" and "Personal Liberty":</strong> Following <em>Maneka Gandhi</em>, courts expanded "life" beyond animal existence to encompass all facets making life meaningful:</p>
+        <ul class="clean-list"><li><strong>Right to Live with Human Dignity:</strong> In <em>Francis Coralie Mullin v. UT of Delhi (1981)</em>, the Court held life includes adequate nutrition, clothing, shelter, and freedom from torture or degrading treatment.</li><li><strong>Right to Livelihood &amp; Shelter:</strong> In <em>Olga Tellis v. Bombay Municipal Corporation (1985)</em>, eviction of pavement dwellers was held to affect livelihood—an integral component of life—requiring fair notice and hearing.</li><li><strong>Right to Privacy &amp; Bodily Autonomy:</strong> In <em>K.S. Puttaswamy v. Union of India (2017)</em>, a 9-judge Bench unanimously affirmed Privacy as an intrinsic fundamental right under Art. 21, expressly overruling <em>ADM Jabalpur (1976)</em>.</li><li><strong>Gender Equality &amp; Safe Workplace:</strong> In <em>Vishaka v. State of Rajasthan (1997)</em>, sexual harassment at work was held to violate women's Art. 21 dignity, leading to binding Vishaka guidelines.</li><li><strong>LGBTQ+ Dignity &amp; Sexual Orientation:</strong> In <em>Navtej Singh Johar v. Union of India (2018)</em>, Section 377 IPC was read down to decriminalise consensual adult same-sex relationships as essential to privacy and dignity.</li><li><strong>Right to Die with Dignity (Passive Euthanasia):</strong> In <em>Aruna Shanbaug (2011)</em> and <em>Common Cause (2018)</em>, passive euthanasia and living wills were permitted under strict medical safeguards.</li><li><strong>Right to Education &amp; Environment:</strong> <em>Unni Krishnan (1993)</em> read elementary education into Art. 21 (yielding Art. 21A), while <em>M.C. Mehta</em> cases recognised clean air, water, and speedy trial as Art. 21 rights.</li></ul>
+        <p><strong>5. Non-Suspendability &amp; Conclusion:</strong> Following the 44th Amendment (1978), Articles 20 and 21 cannot be suspended even during a National Emergency. Thus, Article 21 has matured from a formal restraint on arrest into the living heart of Indian constitutional humanism.</p>`
+      },
+      {
+        id: `q20-3`,
+        q: `Explain Freedom of Speech and Expression under Article 19(1)(a), its judicially recognised facets, and reasonable restrictions under Article 19(2).`,
+        a: `<p><strong>1. Introduction:</strong> Democracy thrives on free public debate, dissent, and informed choice. Article 19(1)(a) of the Indian Constitution guarantees to all citizens the right to freedom of speech and expression, encompassing the freedom to hold opinions and impart or receive information through oral, written, print, artistic, symbolic, or electronic media. Because it applies exclusively to citizens, corporations claim protection through citizen-shareholders (<em>Bennett Coleman</em>).</p>
+        <p><strong>2. Expanding Judicial Facets of Article 19(1)(a):</strong> Over decades, the Supreme Court has interpreted Art. 19(1)(a) expansively to protect vital democratic functions:</p>
+        <ul class="clean-list"><li><strong>Freedom of the Press:</strong> Though not separately named, press freedom is implicit in Art. 19(1)(a). In <em>Romesh Thappar v. State of Madras (1950)</em>, the SC struck down a ban on the journal <em>Cross Roads</em>, affirming free press as the foundation of democratic governance. In <em>Brij Bhushan v. State of Delhi (1950)</em>, pre-censorship of a newspaper was declared unconstitutional. In <em>Bennett Coleman v. Union of India (1972)</em>, a 10-page newsprint cap was invalidated because press freedom covers both content and circulation volume.</li><li><strong>Right to Know &amp; Information:</strong> In <em>State of UP v. Raj Narain (1975)</em>, the Court held citizens have a fundamental right to know about public acts of government officials—laying the constitutional foundation for the Right to Information Act, 2005.</li><li><strong>Right to Silence:</strong> Freedom of speech includes the freedom not to speak. In <em>Bijoe Emmanuel v. State of Kerala (1986)</em>, expulsion of Jehovah's Witness students who stood respectfully without singing the National Anthem was quashed.</li><li><strong>Right to Reply &amp; Symbolic Expression:</strong> <em>LIC v. Prof. Manubhai D. Shah (1992)</em> upheld the right to reply in public journals; <em>Union of India v. Naveen Jindal (2004)</em> held flying the National Flag respectfully is protected expression.</li><li><strong>Online Free Speech:</strong> In <em>Shreya Singhal v. Union of India (2015)</em>, the SC struck down Section 66A of the IT Act for vagueness and chilling effect on internet expression.</li></ul>
+        <p><strong>3. Reasonable Restrictions under Article 19(2):</strong> Freedom of speech is not absolute. To balance individual liberty with societal order, Article 19(2) (as modified by the 1st and 16th Amendments) empowers the State to impose <em>reasonable restrictions</em> by law solely on eight exhaustive grounds: (1) Sovereignty and integrity of India; (2) Security of the State; (3) Friendly relations with foreign States; (4) Public order; (5) Decency or morality; (6) Contempt of court; (7) Defamation; and (8) Incitement to an offence.</p>
+        <p><strong>4. Tests of Reasonableness &amp; Proximity:</strong> Restrictions cannot be arbitrary, vague, or excessive. Courts apply the test of <em>proximate nexus</em> and proportionality: in <em>Shreya Singhal (2015)</em>, the Court drew a sharp line between <strong>discussion</strong>, <strong>advocacy</strong> (protected even if unpopular), and <strong>incitement</strong> to imminent violence or public disorder (which alone may be restricted under "public order").</p>
+        <p><strong>5. Conclusion:</strong> Article 19(1)(a) serves as the lifeblood of Indian democracy, shielding journalism, dissent, and citizen participation while Art. 19(2) ensures responsible exercise consistent with national integrity and public order.</p>`
+      },
+      {
+        id: `q20-4`,
+        q: `Examine the relationship between Fundamental Rights (Part III) and Directive Principles of State Policy (Part IV) with reference to landmark Supreme Court decisions.`,
+        a: `<p><strong>1. Introduction:</strong> Parts III and IV together constitute what Granville Austin called the "conscience of the Constitution". While Fundamental Rights (Arts. 12–35) guarantee civil and political liberties enforceable through courts, Directive Principles of State Policy (Arts. 36–51) embody positive socio-economic mandates aimed at establishing a welfare state. Because Article 37 declares DPSPs non-justiciable yet "fundamental in the governance of the country", conflicts frequently arose when welfare legislation implementing DPSPs infringed individual Fundamental Rights.</p>
+        <p><strong>2. Structural Differences:</strong> Fundamental Rights are predominantly negative limits on State power, inspired by the US Bill of Rights, protecting individuals immediately via Art. 32. DPSPs are positive duties inspired by the 1937 Irish Constitution and the 1935 Act's Instrument of Instructions, classified by scholars into Socialist (Arts. 38, 39, 39A, 41, 42, 47), Gandhian (Arts. 40, 43, 46, 47, 48), and Liberal-Intellectual (Arts. 44, 45, 48A, 49, 50, 51) principles.</p>
+        <p><strong>3. Four Phases of Judicial Relationship:</strong></p>
+        <ul class="clean-list"><li><strong>Phase I — Supremacy of Fundamental Rights:</strong> In <em>State of Madras v. Champakam Dorairajan (1951)</em>, when communal seat reservations in medical colleges were defended under Art. 46 (DPSP), a 7-judge Bench held that DPSPs cannot override justiciable Fundamental Rights and must run "subsidiary" to Part III. Parliament responded with the 1st Amendment (inserting Art. 15(4)).</li><li><strong>Phase II — Strict Protection of FRs (Golaknath):</strong> In <em>I.C. Golaknath v. State of Punjab (1967)</em>, an 11-judge Bench ruled that Fundamental Rights are transcendental and cannot be amended by Parliament under Art. 368 even to implement DPSPs. Parliament enacted the 24th and 25th Amendments (1971), inserting <strong>Article 31C</strong> to shield laws implementing Arts. 39(b) and 39(c) from challenges under Arts. 14, 19, and 31.</li><li><strong>Phase III — Basic Structure &amp; Harmonious Balance:</strong> In <em>Kesavananda Bharati v. State of Kerala (1973)</em>, a 13-judge Bench overruled <em>Golaknath</em>, upheld the first part of Art. 31C, but struck down its second part barring judicial review. When the 42nd Amendment (1976) expanded Art. 31C to give <em>all</em> DPSPs blanket supremacy over Arts. 14 and 19, the Supreme Court in <em>Minerva Mills v. Union of India (1980)</em> invalidated that expansion. Justice Chandrachud famously observed that Parts III and IV are like <strong>two wheels of a chariot</strong>; to give absolute primacy to one over the other disturbs the Basic Structure of harmony and balance.</li><li><strong>Phase IV — Complementary Synthesis:</strong> In <em>Unni Krishnan v. State of AP (1993)</em>, the SC held that FRs and DPSPs are complementary and supplementary; DPSPs illuminate the content of FRs (e.g., reading Art. 45 into Art. 21 to create the Right to Education).</li></ul>
+        <p><strong>4. Conclusion:</strong> Today, there is no hierarchy of conflict between Fundamental Rights and DPSPs. Both aim at a just social order: Fundamental Rights protect the means (individual dignity and liberty), while DPSPs define the welfare ends, harmonised under the Basic Structure doctrine.</p>`
+      },
+      {
+        id: `q20-5`,
+        q: `Explain Article 14: "Equality before Law" and "Equal Protection of Laws", Reasonable Classification, and the Doctrine of Non-Arbitrariness.`,
+        a: `<p><strong>1. Introduction:</strong> Article 14 is the cornerstone of the Equality Code (Arts. 14–18). It commands: <em>"The State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India."</em> It protects every person—citizens, foreigners, and corporate bodies—against discriminatory State laws and arbitrary executive action.</p>
+        <p><strong>2. Two Complementary Concepts:</strong> (a) <strong>Equality before the Law:</strong> Drawn from English Common Law and A.V. Dicey's Rule of Law, it is a negative concept declaring the absence of special privileges in favour of any individual and equal subjection of all persons, high or low, to the ordinary law and courts. (b) <strong>Equal Protection of the Laws:</strong> Borrowed from the 14th Amendment of the US Constitution, it is a positive, substantive concept requiring that persons placed in similar circumstances be treated equally, while allowing differential treatment where real disparities justify it ("likes must be treated alike").</p>
+        <p><strong>3. The Classical Test — Doctrine of Reasonable Classification:</strong> Treating unequals equally creates injustice. Therefore, Article 14 forbids <em>class legislation</em> (arbitrary conferring of privileges or burdens), but permits <em>reasonable classification</em>. As crystallised in <em>State of West Bengal v. Anwar Ali Sarkar (1952)</em> and <em>Ram Krishna Dalmia v. Justice Tendolkar (1958)</em>, a classification is valid only if it satisfies two cumulative tests: (i) <strong>Intelligible Differentia:</strong> The law must distinguish the grouped class from others based on real, substantial, and logical differences; and (ii) <strong>Rational Nexus:</strong> That differentia must bear a direct, rational connection to the legislative objective. Examples include progressive income tax slabs, affirmative action quotas for SCs/STs/OBCs, and prospective pension cut-off dates justified by financial feasibility (<em>TNEB v. R. Veeraswamy, 1999</em>).</p>
+        <p><strong>4. The Dynamic New Doctrine — Non-Arbitrariness:</strong> In <em>E.P. Royappa v. State of Tamil Nadu (1973)</em>, Justice P.N. Bhagwati broke free from the narrow confines of classification, stating: <em>"Equality is a dynamic concept with many aspects and dimensions and it cannot be cribbed, cabined and confined within traditional and doctrinaire limits. Equality and arbitrariness are sworn enemies."</em> Any State act that is arbitrary, capricious, or discriminatory violates Article 14 directly, even without comparing two classes. Reinforced in <em>Maneka Gandhi v. Union of India (1978)</em>, this doctrine enabled the Court to strike down: (a) Air India rules firing air hostesses upon marriage or pregnancy (<em>Air India v. Nargesh Meerza, 1981</em>); (b) instant triple talaq as "manifestly arbitrary" (<em>Shayara Bano v. Union of India, 2017</em>); (c) criminalisation of consensual homosexual acts under Sec. 377 IPC (<em>Navtej Singh Johar, 2018</em>); and (d) discriminatory adultery law under Sec. 497 IPC (<em>Joseph Shine, 2018</em>).</p>
+        <p><strong>5. Conclusion:</strong> Article 14 has evolved from formal parity into a potent instrument of substantive justice, ensuring that every legislative classification is rational and every executive or personal-law rule is free from manifest arbitrariness.</p>`
+      },
+      {
+        id: `q20-6`,
+        q: `Explain the Preamble to the Indian Constitution, its core objectives, legal status, and the significance of the 42nd Constitutional Amendment.`,
+        a: `<p><strong>1. Introduction &amp; Historical Origin:</strong> A Preamble is the introductory statement setting out a Constitution's foundational philosophy, source of authority, and overarching goals. The ideals of India's Preamble flow from Jawaharlal Nehru's historic <em>Objectives Resolution</em> adopted by the Constituent Assembly on 22 January 1947. It declares 26 November 1949 as the date of adoption and stands as the moral compass of the Republic.</p>
+        <p><strong>2. Source &amp; Nature of the Indian State:</strong> Opening with <em>"We, the People of India"</em>, the Preamble affirms popular sovereignty—the Constitution derives authority from Indian citizens, not any external crown. It defines India's polity through five key terms: (a) <strong>Sovereign:</strong> Complete internal and external independence; (b) <strong>Socialist:</strong> Added in 1976, reflecting democratic socialism and a mixed economy reducing inequality; (c) <strong>Secular:</strong> Added in 1976, signifying equal State respect and protection for all faiths; (d) <strong>Democratic:</strong> Governance rooted in periodic free elections and universal adult suffrage; and (e) <strong>Republic:</strong> An elected Head of State (President) rather than a hereditary monarch.</p>
+        <p><strong>3. Four Core Objectives:</strong> The Preamble promises to secure to all citizens: (1) <strong>Justice</strong> — Social (no caste/gender/creed discrimination), Economic (no wealth-based exploitation, equal pay), and Political (equal political participation); (2) <strong>Liberty</strong> of thought, expression, belief, faith, and worship (exercised within legal limits); (3) <strong>Equality</strong> of status and opportunity; and (4) <strong>Fraternity</strong> — promoting brotherhood, individual dignity, and national unity and integrity. As Dr. B.R. Ambedkar emphasised, liberty, equality, and fraternity form an inseparable trinity.</p>
+        <p><strong>4. Legal Status &amp; Amendability — Berubari to Kesavananda:</strong> In <em>In re Berubari Union (1960)</em>, an 8-judge Bench observed that while the Preamble is the "key to open the mind of the makers", it is <strong>not</strong> part of the Constitution and confers no substantive power. This view was decisively overruled in <em>Kesavananda Bharati v. State of Kerala (1973)</em>, where a 13-judge Bench held that: (i) the Preamble <strong>is an integral part of the Constitution</strong>; (ii) it serves as a vital interpretive guide when constitutional language is ambiguous; and (iii) it can be amended under Article 368, provided the amendment does not destroy the <strong>Basic Structure</strong> (sovereignty, democracy, secularism, republic). In <em>Union Government v. LIC of India (1995)</em>, the SC reaffirmed that the Preamble is an integral part, though not independently enforceable in court.</p>
+        <p><strong>5. Significance of the 42nd Amendment Act, 1976:</strong> Amended once and only once, the 42nd Amendment inserted three words into the Preamble: <strong>"Socialist"</strong> and <strong>"Secular"</strong> between "Sovereign" and "Democratic", and <strong>"and Integrity"</strong> after "Unity of the Nation". These additions made explicit the welfare-state commitment, non-sectarian equality, and territorial indivisibility already implicit in Parts III and IV.</p>
+        <p><strong>6. Conclusion:</strong> Far from ceremonial rhetoric, the Preamble represents the enduring soul and interpretive anchor of the Indian Constitution.</p>`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 15 LANDMARK CASE LAWS
+    // =========================================================================
+    const CASE_LAWS = [
+      {
+        id: `c1`, name: `Kesavananda Bharati v. State of Kerala (1973)`, articles: `Arts. 13, 31C, 368, Preamble`,
+        facts: `Swami Kesavananda Bharati challenged Kerala land reform laws placed in the 9th Schedule alongside the 24th, 25th, and 29th Constitutional Amendments, testing Parliament's power to amend Fundamental Rights.`,
+        principles: `A 13-judge Bench (7:6) overruled <em>Golaknath</em>, holding that Parliament may amend any part of the Constitution including Fundamental Rights under Art. 368, but cannot alter or destroy its <strong>Basic Structure</strong> (supremacy of Constitution, democracy, secularism, federalism, judicial review). Also held the Preamble is part of the Constitution.`,
+        relevance: `Foundation of the Basic Structure Doctrine; protects core constitutional identity and Fundamental Rights against majoritarian constitutional amendments.`
+      },
+      {
+        id: `c2`, name: `S.R. Bommai v. Union of India (1994)`, articles: `Arts. 356, 1, Preamble (Federalism &amp; Secularism)`,
+        facts: `Several State governments (including Karnataka under S.R. Bommai) were dismissed under Article 356 (President's Rule) without floor tests in the Legislative Assembly.`,
+        principles: `A 9-judge Bench held that Presidential satisfaction under Art. 356 is subject to judicial review; legislative majority must be tested on the floor of the House, not Governor's subjective opinion. Declared both <strong>Federalism and Secularism</strong> part of the Basic Structure.`,
+        relevance: `Curbed arbitrary misuse of Art. 356 and cemented States' independent constitutional status and secular governance.`
+      },
+      {
+        id: `c3`, name: `E.P. Royappa v. State of Tamil Nadu (1973/1974)`, articles: `Articles 14, 16`,
+        facts: `An IAS officer (Chief Secretary) was transferred to a newly created post of lesser status; he challenged the action as mala fide and arbitrary.`,
+        principles: `Propounded the <strong>Doctrine of Non-Arbitrariness</strong> ("New Doctrine"): Equality is a dynamic concept, and <strong>arbitrariness is the antithesis of equality</strong>. Any arbitrary State action violates Art. 14 even without class comparison.`,
+        relevance: `Expanded Art. 14 beyond mechanical classification tests into an overarching guarantee of administrative fairness.`
+      },
+      {
+        id: `c4`, name: `Maneka Gandhi v. Union of India (1978)`, articles: `Articles 14, 19, 21`,
+        facts: `Maneka Gandhi's passport was impounded by the government "in public interest" under the Passport Act without assigning reasons or affording a hearing.`,
+        principles: `Overruled <em>A.K. Gopalan</em>; established the <strong>Golden Triangle</strong> linking Arts. 14, 19, and 21. Held that "procedure established by law" under Art. 21 must be <strong>fair, just, and reasonable</strong>, and natural justice (right to be heard) applies unless expressly excluded.`,
+        relevance: `Transformed Art. 21 by importing substantive due process, triggering vast expansion of human rights in India.`
+      },
+      {
+        id: `c5`, name: `Romesh Thappar v. State of Madras (1950)`, articles: `Articles 19(1)(a), 19(2), 32`,
+        facts: `The Madras Government banned entry and circulation of the left-leaning weekly journal <em>Cross Roads</em> to maintain "public safety" and "public order".`,
+        principles: `Held that <strong>Freedom of the Press</strong> (including circulation) is essential to Art. 19(1)(a); restrictions under original Art. 19(2) were limited to "security of the State", not broad "public safety". Also held citizens can move SC directly under Art. 32 without approaching HCs first.`,
+        relevance: `Landmark foundation for press freedom and direct Art. 32 access; prompted the 1st Amendment adding "public order" to Art. 19(2).`
+      },
+      {
+        id: `c6`, name: `Shreya Singhal v. Union of India (2015)`, articles: `Articles 19(1)(a), 19(2)`,
+        facts: `Petitioners challenged Section 66A of the Information Technology Act, 2000, which criminalised sending "grossly offensive" or "annoying" electronic messages, after arbitrary arrests over social media posts.`,
+        principles: `Struck down Sec. 66A in entirety for vagueness, overbreadth, and chilling effect on free speech. Distinguished between <strong>discussion</strong>, <strong>advocacy</strong> (protected), and <strong>incitement</strong> to imminent violence/disorder (restrictable under Art. 19(2)).`,
+        relevance: `Protects online speech and social media expression against vague criminalisation.`
+      },
+      {
+        id: `c7`, name: `Francis Coralie Mullin v. Administrator, UT of Delhi (1981)`, articles: `Article 21`,
+        facts: `A COFEPOSA detainee challenged harsh prison rules restricting interviews with family members and legal counsel.`,
+        principles: `Held that Right to Life under Art. 21 is not mere animal existence; it includes the <strong>right to live with human dignity</strong> and all bare necessities (nutrition, clothing, shelter, expression, and family/legal contact).`,
+        relevance: `Established human dignity as the core measure of Art. 21 and prisoner rights.`
+      },
+      {
+        id: `c8`, name: `Olga Tellis v. Bombay Municipal Corporation (1985)`, articles: `Articles 21, 19(1)(e), Doctrine of Waiver`,
+        facts: `Bombay pavement and slum dwellers challenged eviction without notice under the BMC Act, despite having earlier signed undertakings not to resist demolition.`,
+        principles: `Held that the <strong>Right to Livelihood</strong> is an integral component of Right to Life under Art. 21; eviction must follow fair, just, and reasonable procedure. Also reaffirmed that <strong>Fundamental Rights cannot be waived</strong>.`,
+        relevance: `Linked socio-economic survival with Art. 21 and barred waiver of Fundamental Rights.`
+      },
+      {
+        id: `c9`, name: `K.S. Puttaswamy v. Union of India (2017)`, articles: `Article 21 (Arts. 14, 19, 21)`,
+        facts: `Retired High Court judge Justice K.S. Puttaswamy challenged the Aadhaar biometric scheme on the ground that it violated an unenumerated fundamental right to privacy.`,
+        principles: `A 9-judge Bench unanimously held that the <strong>Right to Privacy is a fundamental right</strong> intrinsic to life, dignity, and liberty under Art. 21 (and Part III). Set a three-fold test for invasion: legality, legitimate State aim, and proportionality. Expressly overruled <em>ADM Jabalpur (1976)</em>.`,
+        relevance: `Cornerstone of informational privacy, personal autonomy, and data protection in India.`
+      },
+      {
+        id: `c10`, name: `Minerva Mills v. Union of India (1980)`, articles: `Articles 14, 19, 31C, 368 (Parts III &amp; IV)`,
+        facts: `Owners of a nationalised textile mill challenged Sections 4 and 55 of the 42nd Amendment Act, 1976, which gave all DPSPs supremacy over Arts. 14/19 and placed constitutional amendments beyond judicial review.`,
+        principles: `Struck down both clauses as violating Basic Structure. Declared limited amending power and judicial review as Basic Structure features, and held that <strong>harmony and balance between Fundamental Rights and DPSPs</strong> is essential (two wheels of a chariot).`,
+        relevance: `Resolved the FR–DPSP conflict permanently in favour of harmonious construction.`
+      },
+      {
+        id: `c11`, name: `State of Madras v. Champakam Dorairajan (1951)`, articles: `Articles 15(1), 29(2), 46`,
+        facts: `Madras Government allocated medical and engineering college seats via a Communal G.O. based on caste/religion, which excluded a Brahmin applicant despite higher marks.`,
+        principles: `A 7-judge Bench struck down the G.O. for violating Art. 29(2) and Art. 15(1), holding that non-justiciable DPSPs (Art. 46) cannot override justiciable Fundamental Rights.`,
+        relevance: `First major FR vs. DPSP case; directly led Parliament to pass the 1st Amendment (1951) inserting Art. 15(4).`
+      },
+      {
+        id: `c12`, name: `T.M.A. Pai Foundation v. State of Karnataka (2002)`, articles: `Articles 29(2), 30(1)`,
+        facts: `Private and minority educational institutions challenged State regulations on admissions, fee structures, and seat quotas.`,
+        principles: `An 11-judge Bench held that linguistic/religious minority status is determined <strong>State-wise</strong>. Right to administer under Art. 30(1) does not include maladministration; State can impose reasonable standards-based regulations, especially on aided institutions, without eroding minority character.`,
+        relevance: `Governing authority on minority and private educational institution autonomy.`
+      },
+      {
+        id: `c13`, name: `S.P. Gupta v. Union of India (1981)`, articles: `Articles 32, 226 (PIL &amp; Locus Standi)`,
+        facts: `Advocates and public-spirited lawyers challenged executive circulars on transfer of High Court judges and non-extension of additional judges.`,
+        principles: `Formalised <strong>Public Interest Litigation (PIL)</strong> by relaxing traditional <em>locus standi</em>: any member of the public acting bona fide can approach courts for legal redress on behalf of persons suffering injury who cannot approach courts due to poverty or disability.`,
+        relevance: `Laid the doctrinal foundation for PIL access to justice in India.`
+      },
+      {
+        id: `c14`, name: `Bandhua Mukti Morcha v. Union of India (1984)`, articles: `Articles 21, 23, 24, 32 (PIL)`,
+        facts: `An NGO wrote a letter to the Supreme Court highlighting inhuman working conditions and bonded labour in Faridabad stone quarries.`,
+        principles: `Treated the letter as an Art. 32 writ petition (epistolary jurisdiction) and ordered identification, release, and rehabilitation of bonded labourers, linking Art. 23 with human dignity under Art. 21.`,
+        relevance: `Classic illustration of PIL enforcing anti-exploitation and socio-economic rights.`
+      },
+      {
+        id: `c15`, name: `Commissioner, HRE v. Sri Lakshmindra Thirtha Swamiar of Sri Shirur Mutt (1954)`, articles: `Articles 25, 26`,
+        facts: `The Mathadhipati of Shirur Mutt challenged the Madras Hindu Religious and Charitable Endowments Act, 1951 for excessive State interference in math administration.`,
+        principles: `Propounded the <strong>Doctrine of Essentiality</strong>: "Religion" under Arts. 25–26 covers not only doctrines/beliefs but also rituals and ceremonies regarded as integral by the religion itself; secular/financial management can be regulated by the State.`,
+        relevance: `Cornerstone test defining what religious practices receive constitutional protection.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (notebookAppApi + safe in-memory fallback)
+    // =========================================================================
+    let appState = {
+      currentView: `top10`,
+      priorityFilter: `all`,
+      lastTopicId: `t1`,
+      bookmarks: [],
+      completedTopics: [],
+      sidebarCollapsed: false
+    };
+
+    function getTopicIndex(topicId) {
+      return TOPICS.findIndex(function(t) { return t.id === topicId; });
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore host storage errors in standalone preview
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.currentView) appState.currentView = saved.currentView;
+            if (saved.priorityFilter) appState.priorityFilter = saved.priorityFilter;
+            if (saved.lastTopicId) appState.lastTopicId = saved.lastTopicId;
+            if (Array.isArray(saved.bookmarks)) appState.bookmarks = saved.bookmarks;
+            if (Array.isArray(saved.completedTopics)) appState.completedTopics = saved.completedTopics;
+            if (typeof saved.sidebarCollapsed === `boolean`) appState.sidebarCollapsed = saved.sidebarCollapsed;
+          }
+        }
+      } catch (e) {
+        // Safe fallback
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & UI CONTROLS (Hoisted function declarations)
+    // =========================================================================
+    function toggleSidebar() {
+      const isMobile = window.innerWidth <= 900;
+      const sidebar = document.getElementById(`sidebar`);
+      const scrim = document.getElementById(`drawer-scrim`);
+      const shell = document.getElementById(`app-shell`);
+      const btn = document.getElementById(`menu-toggle-btn`);
+      if (!sidebar || !shell) return;
+
+      if (isMobile) {
+        const opening = !sidebar.classList.contains(`mobile-open`);
+        if (opening) {
+          sidebar.classList.add(`mobile-open`);
+          if (scrim) scrim.classList.add(`open`);
+        } else {
+          sidebar.classList.remove(`mobile-open`);
+          if (scrim) scrim.classList.remove(`open`);
+        }
+        if (btn) btn.setAttribute(`aria-expanded`, opening ? `true` : `false`);
+      } else {
+        appState.sidebarCollapsed = !appState.sidebarCollapsed;
+        shell.classList.toggle(`sidebar-collapsed`, appState.sidebarCollapsed);
+        if (btn) btn.setAttribute(`aria-expanded`, appState.sidebarCollapsed ? `false` : `true`);
+        persistState();
+      }
+    }
+
+    function closeMobileDrawer() {
+      const sidebar = document.getElementById(`sidebar`);
+      const scrim = document.getElementById(`drawer-scrim`);
+      const btn = document.getElementById(`menu-toggle-btn`);
+      if (sidebar) sidebar.classList.remove(`mobile-open`);
+      if (scrim) scrim.classList.remove(`open`);
+      if (btn && window.innerWidth <= 900) btn.setAttribute(`aria-expanded`, `false`);
+    }
+
+    function backToMenu() {
+      if (window.innerWidth <= 900) {
+        const sidebar = document.getElementById(`sidebar`);
+        const scrim = document.getElementById(`drawer-scrim`);
+        if (sidebar) sidebar.classList.add(`mobile-open`);
+        if (scrim) scrim.classList.add(`open`);
+      } else {
+        const shell = document.getElementById(`app-shell`);
+        appState.sidebarCollapsed = false;
+        if (shell) shell.classList.remove(`sidebar-collapsed`);
+        persistState();
+        const sidebar = document.getElementById(`sidebar`);
+        if (sidebar) sidebar.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function setPriorityFilter(prio) {
+      appState.priorityFilter = prio;
+      const chips = document.querySelectorAll(`.filter-chip`);
+      chips.forEach(function(c) {
+        c.classList.toggle(`active`, c.dataset.prio === prio);
+      });
+      renderSidebarTopics();
+      persistState();
+    }
+
+    function openView(viewId) {
+      appState.currentView = viewId;
+      if (viewId.indexOf(`t`) === 0 && getTopicIndex(viewId) !== -1) {
+        appState.lastTopicId = viewId;
+      }
+      closeMobileDrawer();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: `auto` });
+      persistState();
+    }
+
+    function toggleBookmark(itemId) {
+      const idx = appState.bookmarks.indexOf(itemId);
+      if (idx === -1) {
+        appState.bookmarks.push(itemId);
+      } else {
+        appState.bookmarks.splice(idx, 1);
+      }
+      renderAll();
+      persistState();
+    }
+
+    function toggleTopicComplete(topicId) {
+      const idx = appState.completedTopics.indexOf(topicId);
+      if (idx === -1) {
+        appState.completedTopics.push(topicId);
+      } else {
+        appState.completedTopics.splice(idx, 1);
+      }
+      renderAll();
+      persistState();
+    }
+
+    function resetProgressConfirmed(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to clear all progress`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      appState.bookmarks = [];
+      appState.completedTopics = [];
+      appState.lastTopicId = `t1`;
+      renderAll();
+      persistState();
+    }
+
+    function filterCaseLaws() {
+      const inp = document.getElementById(`case-search-input`);
+      const q = inp ? inp.value.trim().toLowerCase() : ``;
+      const rows = document.querySelectorAll(`.case-item`);
+      let visibleCount = 0;
+      rows.forEach(function(row) {
+        const text = (row.dataset.search || ``).toLowerCase();
+        const show = !q || text.indexOf(q) !== -1;
+        row.style.display = show ? `` : `none`;
+        if (show) visibleCount++;
+      });
+      const status = document.getElementById(`case-filter-count`);
+      if (status) status.textContent = `Showing ` + visibleCount + ` of ` + CASE_LAWS.length + ` landmark cases`;
+    }
+
+    function runGlobalSearch() {
+      const inp = document.getElementById(`global-search-input`);
+      const out = document.getElementById(`global-search-results`);
+      if (!inp || !out) return;
+      const q = inp.value.trim().toLowerCase();
+      if (!q) {
+        out.innerHTML = `<div class="inset-callout"><span class="inset-label">Search Ready</span>Enter a keyword (e.g., <strong>Article 21</strong>, <strong>Bommai</strong>, <strong>Eclipse</strong>, <strong>Preamble</strong>, <strong>PIL</strong>) to search across all 25 topics, Top 10 questions, 25 question-bank answers, and 15 landmark case laws.</div>`;
+        return;
+      }
+      const matches = [];
+      TOPICS.forEach(function(t) {
+        const hay = (t.title + ` ` + t.articles + ` ` + t.simple + ` ` + t.revision + ` ` + t.cases).toLowerCase();
+        if (hay.indexOf(q) !== -1) {
+          matches.push({ type: `Topic (Priority ` + t.priority + `)`, title: t.num + `. ` + t.title, sub: t.articles, action: `openView('` + t.id + `')` });
+        }
+      });
+      TOP_10_QUESTIONS.forEach(function(item) {
+        const hay = (item.title + ` ` + item.articles + ` ` + item.answer).toLowerCase();
+        if (hay.indexOf(q) !== -1) {
+          matches.push({ type: `Top 10 Question`, title: `Q` + item.id + `. ` + item.title, sub: item.articles, action: `openView('top10')` });
+        }
+      });
+      CASE_LAWS.forEach(function(c) {
+        const hay = (c.name + ` ` + c.articles + ` ` + c.facts + ` ` + c.principles + ` ` + c.relevance).toLowerCase();
+        if (hay.indexOf(q) !== -1) {
+          matches.push({ type: `Case Law`, title: c.name, sub: c.articles, action: `openView('cases')` });
+        }
+      });
+      Q4_BANK.forEach(function(item) {
+        if ((item.q + ` ` + item.a).toLowerCase().indexOf(q) !== -1) {
+          matches.push({ type: `4-Mark Q&A`, title: item.q, sub: `100–150 words`, action: `openView('q4')` });
+        }
+      });
+      Q10_BANK.forEach(function(item) {
+        if ((item.q + ` ` + item.a).toLowerCase().indexOf(q) !== -1) {
+          matches.push({ type: `10-Mark Q&A`, title: item.q, sub: `250–400 words`, action: `openView('q10')` });
+        }
+      });
+      Q20_BANK.forEach(function(item) {
+        if ((item.q + ` ` + item.a).toLowerCase().indexOf(q) !== -1) {
+          matches.push({ type: `20-Mark Q&A`, title: item.q, sub: `600–900 words`, action: `openView('q20')` });
+        }
+      });
+
+      if (matches.length === 0) {
+        out.innerHTML = `<div class="inset-callout inset-callout--warn"><span class="inset-label">No Matches</span>No topics, articles, or cases matched "<strong>` + escapeHtml(q) + `</strong>". Try searching an Article number (e.g., 14, 19, 21, 32, 51A) or doctrine name.</div>`;
+        return;
+      }
+
+      let html = `<p style="font-weight:700;">Found ` + matches.length + ` matching entries:</p>`;
+      matches.forEach(function(m) {
+        html += `<div class="list-row">
+          <span class="tag">` + escapeHtml(m.type) + `</span>
+          <div style="margin-top:4px;"><button type="button" class="list-row-btn" onclick="` + m.action + `">` + escapeHtml(m.title) + `</button></div>
+          <div style="font-size:0.875rem; color: var(--on-surface-variant);">` + escapeHtml(m.sub) + `</div>
+        </div>`;
+      });
+      out.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderSidebarTopics() {
+      const list = document.getElementById(`topic-nav-list`);
+      if (!list) return;
+      const filtered = TOPICS.filter(function(t) {
+        return appState.priorityFilter === `all` || String(t.priority) === appState.priorityFilter;
+      });
+      let html = ``;
+      filtered.forEach(function(t) {
+        const active = appState.currentView === t.id ? ` active` : ``;
+        const done = appState.completedTopics.indexOf(t.id) !== -1;
+        const bm = appState.bookmarks.indexOf(t.id) !== -1;
+        let meta = `P` + t.priority;
+        if (done) meta = `✓ ` + meta;
+        if (bm) meta = `★ ` + meta;
+        html += `<li><button type="button" class="nav-btn` + active + `" onclick="openView('` + t.id + `')">
+          <span>` + t.num + `. ` + escapeHtml(t.title) + `</span>
+          <span class="nav-meta">` + meta + `</span>
+        </button></li>`;
+      });
+      list.innerHTML = html;
+    }
+
+    function renderProgressAndCounts() {
+      const doneCount = appState.completedTopics.length;
+      const pct = Math.round((doneCount / TOPICS.length) * 100);
+      const pText = document.getElementById(`progress-text`);
+      const pFill = document.getElementById(`progress-bar-fill`);
+      const lastHint = document.getElementById(`last-read-hint`);
+      const hdrBm = document.getElementById(`hdr-bm-count`);
+      const navBm = document.getElementById(`nav-bm-count`);
+
+      if (pText) pText.textContent = doneCount + ` / ` + TOPICS.length + ` topics (` + pct + `%)`;
+      if (pFill) pFill.style.width = pct + `%`;
+      if (hdrBm) hdrBm.textContent = String(appState.bookmarks.length);
+      if (navBm) navBm.textContent = String(appState.bookmarks.length);
+
+      if (lastHint) {
+        const lastTopic = TOPICS[getTopicIndex(appState.lastTopicId)];
+        if (lastTopic) {
+          lastHint.innerHTML = `Last read: <button type="button" class="list-row-btn" style="min-height:28px; font-size:0.78rem;" onclick="openView('` + lastTopic.id + `')">` + lastTopic.num + `. ` + escapeHtml(lastTopic.title) + `</button>`;
+        } else {
+          lastHint.textContent = `Select any topic to start reading.`;
+        }
+      }
+
+      document.querySelectorAll(`.nav-btn[data-nav]`).forEach(function(btn) {
+        btn.classList.toggle(`active`, btn.dataset.nav === appState.currentView);
+      });
+    }
+
+    function renderTop10View() {
+      let html = `<div class="section-index-bar">
+        <span class="tag tag--p1">High-Yield Exam Preparation</span>
+        <button type="button" class="btn btn--secondary" onclick="backToMenu()">Back to Menu</button>
+      </div>
+      <h1 class="doc-title">Top 10 Important Exam Questions</h1>
+      <p class="doc-lede">Most frequently asked CCSU LL.B. 1st Semester Constitutional Law of India-I questions with structured, exam-ready answers.</p>`;
+
+      TOP_10_QUESTIONS.forEach(function(q) {
+        const isBm = appState.bookmarks.indexOf(`top` + q.id) !== -1;
+        html += `<details class="note-block" ` + (q.id === 1 ? `open` : ``) + `>
+          <summary>
+            <span style="display:flex; align-items:center; gap:10px;">
+              <span class="step-badge">` + q.id + `</span>
+              <span>` + escapeHtml(q.title) + `</span>
+            </span>
+          </summary>
+          <div class="note-body">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <span class="tag">` + escapeHtml(q.articles) + `</span>
+              <button type="button" class="btn btn--secondary" aria-pressed="` + (isBm ? `true` : `false`) + `" onclick="toggleBookmark('top` + q.id + `')">` + (isBm ? `★ Bookmarked` : `☆ Bookmark`) + `</button>
+            </div>
+            ` + q.answer + `
+          </div>
+        </details>`;
+      });
+
+      html += `<div class="topic-pager">
+        <button type="button" class="btn btn--secondary" onclick="openView('t1')">Start Priority 1 Topics →</button>
+        <button type="button" class="btn" onclick="openView('cases')">Browse Landmark Cases →</button>
+      </div>`;
+      return html;
+    }
+
+    function renderTopicView(topicId) {
+      const idx = getTopicIndex(topicId);
+      const t = TOPICS[idx >= 0 ? idx : 0];
+      const prev = idx > 0 ? TOPICS[idx - 1] : null;
+      const next = idx < TOPICS.length - 1 ? TOPICS[idx + 1] : null;
+      const isDone = appState.completedTopics.indexOf(t.id) !== -1;
+      const isBm = appState.bookmarks.indexOf(t.id) !== -1;
+      const prioLabel = t.priority === 1 ? `Priority 1 · Must Prepare Thoroughly` : (t.priority === 2 ? `Priority 2 · Important Topic` : `Priority 3 · Short Questions & Revision`);
+      const prioClass = t.priority === 1 ? `tag--p1` : (t.priority === 2 ? `tag--p2` : `tag--p3`);
+
+      let html = `<div class="section-index-bar">
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="step-badge">` + t.num + `</span>
+          <span class="tag ` + prioClass + `">` + prioLabel + `</span>
+          ` + (isDone ? `<span class="tag tag--done">✓ Completed</span>` : ``) + `
+        </div>
+        <button type="button" class="btn btn--secondary" onclick="backToMenu()">Back to Menu</button>
+      </div>
+      <h1 class="doc-title">` + escapeHtml(t.title) + `</h1>
+      <p class="doc-lede"><strong>Relevant Articles:</strong> ` + escapeHtml(t.articles) + `</p>
+
+      <div class="topic-toolbar">
+        <button type="button" class="btn" aria-pressed="` + (isDone ? `true` : `false`) + `" onclick="toggleTopicComplete('` + t.id + `')">` + (isDone ? `✓ Marked as Read` : `Mark Topic as Read`) + `</button>
+        <button type="button" class="btn btn--secondary" aria-pressed="` + (isBm ? `true` : `false`) + `" onclick="toggleBookmark('` + t.id + `')">` + (isBm ? `★ Saved in Bookmarks` : `☆ Bookmark Topic`) + `</button>
+      </div>
+
+      <div class="inset-callout">
+        <span class="inset-label">1. Simple Explanation</span>
+        <p style="margin:0;">` + escapeHtml(t.simple) + `</p>
+      </div>
+
+      <h2 class="section-h2">2. Detailed Notes &amp; Key Legal Points</h2>`;
+
+      t.notes.forEach(function(n, nIdx) {
+        html += `<details class="note-block" ` + (nIdx === 0 ? `open` : ``) + `>
+          <summary>` + n.h + `</summary>
+          <div class="note-body">` + n.b + `</div>
+        </details>`;
+      });
+
+      html += `<h2 class="section-h2">3. Practical Example</h2>
+      <p>` + escapeHtml(t.examples) + `</p>
+
+      <h2 class="section-h2">4. Landmark Case Laws &amp; Principles</h2>
+      ` + t.cases + `
+
+      <details class="note-block" open>
+        <summary>5. Exam-Ready Answer Summary</summary>
+        <div class="note-body"><p>` + t.examAnswer + `</p></div>
+      </details>
+
+      <div class="inset-callout">
+        <span class="inset-label">6. Quick Revision Takeaways</span>
+        <p style="margin:0;">` + t.revision + `</p>
+      </div>
+
+      <div class="topic-pager">
+        ` + (prev ? `<button type="button" class="btn btn--secondary" onclick="openView('` + prev.id + `')">← Previous: ` + prev.num + `. ` + escapeHtml(prev.title) + `</button>` : `<button type="button" class="btn btn--secondary" onclick="openView('top10')">← Top 10 Questions</button>`) + `
+        ` + (next ? `<button type="button" class="btn" onclick="openView('` + next.id + `')">Next: ` + next.num + `. ` + escapeHtml(next.title) + ` →</button>` : `<button type="button" class="btn" onclick="openView('revision')">Quick Revision Notes →</button>`) + `
+      </div>`;
+
+      return html;
+    }
+
+    function renderQuestionBank(title, subtitle, wordTarget, bank, prefix) {
+      let html = `<div class="section-index-bar">
+        <span class="tag tag--p2">` + escapeHtml(wordTarget) + `</span>
+        <button type="button" class="btn btn--secondary" onclick="backToMenu()">Back to Menu</button>
+      </div>
+      <h1 class="doc-title">` + escapeHtml(title) + `</h1>
+      <p class="doc-lede">` + escapeHtml(subtitle) + `</p>`;
+
+      bank.forEach(function(item, i) {
+        const isBm = appState.bookmarks.indexOf(item.id) !== -1;
+        html += `<details class="note-block" ` + (i === 0 ? `open` : ``) + `>
+          <summary>
+            <span style="display:flex; align-items:center; gap:10px;">
+              <span class="step-badge">` + (i + 1) + `</span>
+              <span>` + escapeHtml(item.q) + `</span>
+            </span>
+          </summary>
+          <div class="note-body">
+            <div style="margin-bottom:10px;">
+              <button type="button" class="btn btn--secondary" aria-pressed="` + (isBm ? `true` : `false`) + `" onclick="toggleBookmark('` + item.id + `')">` + (isBm ? `★ Bookmarked` : `☆ Bookmark`) + `</button>
+            </div>
+            <div>` + item.a + `</div>
+          </div>
+        </details>`;
+      });
+
+      html += `<div class="topic-pager">
+        <button type="button" class="btn btn--secondary" onclick="openView('top10')">← Back to Top 10 Questions</button>
+        <button type="button" class="btn" onclick="openView('` + (prefix === `q4` ? `q10` : (prefix === `q10` ? `q20` : `cases`)) + `')">Next Section →</button>
+      </div>`;
+      return html;
+    }
+
+    function renderCasesView() {
+      let html = `<div class="section-index-bar">
+        <span class="tag tag--p1">15 Essential Constitutional Precedents</span>
+        <button type="button" class="btn btn--secondary" onclick="backToMenu()">Back to Menu</button>
+      </div>
+      <h1 class="doc-title">Important Case Laws</h1>
+      <p class="doc-lede">Searchable digest of landmark Supreme Court rulings with facts, legal principles, and constitutional relevance.</p>
+
+      <div class="search-box">
+        <label class="search-label" for="case-search-input">Filter case laws by case name, article, or doctrine</label>
+        <input type="search" id="case-search-input" class="text-input" placeholder="e.g., Bommai, Privacy, Art. 19, Basic Structure" oninput="filterCaseLaws()">
+        <div id="case-filter-count" style="font-size:0.875rem; color:var(--on-surface-variant);">Showing ` + CASE_LAWS.length + ` of ` + CASE_LAWS.length + ` landmark cases</div>
+      </div>`;
+
+      CASE_LAWS.forEach(function(c, idx) {
+        const isBm = appState.bookmarks.indexOf(c.id) !== -1;
+        const searchData = c.name + ` ` + c.articles + ` ` + c.facts + ` ` + c.principles + ` ` + c.relevance;
+        html += `<div class="case-item list-row" data-search="` + escapeHtml(searchData) + `">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <span class="tag">` + escapeHtml(c.articles) + `</span>
+              <h2 class="section-h3" style="margin-top:6px;">` + (idx + 1) + `. ` + escapeHtml(c.name) + `</h2>
+            </div>
+            <button type="button" class="btn btn--secondary" aria-pressed="` + (isBm ? `true` : `false`) + `" onclick="toggleBookmark('` + c.id + `')">` + (isBm ? `★ Saved` : `☆ Save`) + `</button>
+          </div>
+          <p><strong>Facts:</strong> ` + c.facts + `</p>
+          <p><strong>Legal Principles:</strong> ` + c.principles + `</p>
+          <div class="inset-callout" style="margin-bottom:0;"><span class="inset-label">Constitutional Relevance</span>` + c.relevance + `</div>
+        </div>`;
+      });
+
+      html += `<div class="topic-pager">
+        <button type="button" class="btn btn--secondary" onclick="openView('q20')">← 20-Mark Questions</button>
+        <button type="button" class="btn" onclick="openView('revision')">Quick Revision Notes →</button>
+      </div>`;
+      return html;
+    }
+
+    function renderRevisionView() {
+      let html = `<div class="section-index-bar">
+        <span class="tag tag--p1">Last-Minute Exam Sheet</span>
+        <button type="button" class="btn btn--secondary" onclick="backToMenu()">Back to Menu</button>
+      </div>
+      <h1 class="doc-title">Quick Revision Notes</h1>
+      <p class="doc-lede">Rapid-fire summary across all 25 syllabus topics, Articles, and key Amendments for exam morning revision.</p>
+
+      <div class="inset-callout">
+        <span class="inset-label">Key Amendments At a Glance</span>
+        <ul class="clean-list" style="margin-bottom:0;">
+          <li><strong>1st Amendment (1951):</strong> Added Art. 15(4) &amp; 9th Schedule (31B); expanded Art. 19(2) grounds.</li>
+          <li><strong>42nd Amendment (1976):</strong> Added Socialist, Secular, Integrity to Preamble; Part IV-A (Art. 51A); Arts. 39A, 43A, 48A.</li>
+          <li><strong>44th Amendment (1978):</strong> Deleted Right to Property as FR (moved to Art. 300A); made Arts. 20 &amp; 21 non-suspendable in Emergency.</li>
+          <li><strong>77th / 81st / 85th Amendments:</strong> Promotion quotas [16(4A)], backlog carry-forward [16(4B)], consequential seniority.</li>
+          <li><strong>86th Amendment (2002):</strong> Inserted Art. 21A (6–14 yrs education), modified Art. 45, added Art. 51A(k).</li>
+          <li><strong>103rd Amendment (2019):</strong> Inserted Arts. 15(6) &amp; 16(6) — 10% EWS reservation (upheld in <em>Janhit Abhiyan</em>).</li>
+        </ul>
+      </div>
+
+      <table class="academic-table">
+        <thead><tr><th>#</th><th>Topic</th><th>One-Line Exam Revision</th></tr></thead>
+        <tbody>`;
+      TOPICS.forEach(function(t) {
+        html += `<tr>
+          <td><strong>` + t.num + `</strong></td>
+          <td><button type="button" class="list-row-btn" style="min-height:32px;" onclick="openView('` + t.id + `')">` + escapeHtml(t.title) + `</button></td>
+          <td>` + t.revision + `</td>
+        </tr>`;
+      });
+      html += `</tbody></table>
+      <div class="topic-pager">
+        <button type="button" class="btn btn--secondary" onclick="openView('cases')">← Important Case Laws</button>
+        <button type="button" class="btn" onclick="openView('top10')">Back to Top 10 Questions →</button>
+      </div>`;
+      return html;
+    }
+
+    function renderBookmarksView() {
+      let html = `<div class="section-index-bar">
+        <span class="tag tag--p2">Saved Items &amp; Study Tracker</span>
+        <button type="button" class="btn btn--secondary" onclick="backToMenu()">Back to Menu</button>
+      </div>
+      <h1 class="doc-title">Bookmarks &amp; Reading Progress</h1>
+      <p class="doc-lede">Your bookmarked topics, questions, and case laws along with completed syllabus progress are saved automatically.</p>
+
+      <div class="inset-callout">
+        <span class="inset-label">Syllabus Completion</span>
+        <p style="margin:0 0 8px 0;"><strong>` + appState.completedTopics.length + ` of ` + TOPICS.length + ` topics completed</strong></p>
+        <button type="button" class="btn btn--secondary" onclick="resetProgressConfirmed(this)">Reset All Bookmarks &amp; Progress</button>
+      </div>
+
+      <h2 class="section-h2">Saved Bookmarks (` + appState.bookmarks.length + `)</h2>`;
+
+      if (appState.bookmarks.length === 0) {
+        html += `<div class="inset-callout">No bookmarks saved yet. Open any topic, question, or case law and click <strong>☆ Bookmark</strong> to pin it here for quick revision.</div>`;
+      } else {
+        appState.bookmarks.forEach(function(id) {
+          let label = id;
+          let target = `top10`;
+          let kind = `Saved Item`;
+          const topic = TOPICS.find(function(t) { return t.id === id; });
+          const topQ = TOP_10_QUESTIONS.find(function(q) { return `top` + q.id === id; });
+          const cItem = CASE_LAWS.find(function(c) { return c.id === id; });
+          const q4 = Q4_BANK.find(function(q) { return q.id === id; });
+          const q10 = Q10_BANK.find(function(q) { return q.id === id; });
+          const q20 = Q20_BANK.find(function(q) { return q.id === id; });
+
+          if (topic) { kind = `Topic`; label = topic.num + `. ` + topic.title; target = topic.id; }
+          else if (topQ) { kind = `Top 10 Question`; label = `Q` + topQ.id + `. ` + topQ.title; target = `top10`; }
+          else if (cItem) { kind = `Case Law`; label = cItem.name; target = `cases`; }
+          else if (q4) { kind = `4-Mark Q&A`; label = q4.q; target = `q4`; }
+          else if (q10) { kind = `10-Mark Q&A`; label = q10.q; target = `q10`; }
+          else if (q20) { kind = `20-Mark Q&A`; label = q20.q; target = `q20`; }
+
+          html += `<div class="list-row" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <span class="tag">` + escapeHtml(kind) + `</span>
+              <div><button type="button" class="list-row-btn" onclick="openView('` + target + `')">` + escapeHtml(label) + `</button></div>
+            </div>
+            <button type="button" class="btn btn--secondary" onclick="toggleBookmark('` + id + `')">Remove</button>
+          </div>`;
+        });
+      }
+
+      return html;
+    }
+
+    function renderSearchView() {
+      return `<div class="section-index-bar">
+        <span class="tag tag--p1">Full Syllabus Search</span>
+        <button type="button" class="btn btn--secondary" onclick="backToMenu()">Back to Menu</button>
+      </div>
+      <h1 class="doc-title">Search Topics, Articles &amp; Case Laws</h1>
+      <p class="doc-lede">Search simultaneously across all 25 syllabus topics, Top 10 questions, 4/10/20-mark question banks, and 15 landmark precedents.</p>
+
+      <div class="search-box">
+        <label class="search-label" for="global-search-input">Search keyword, Article number, or case name</label>
+        <div class="search-row">
+          <input type="search" id="global-search-input" class="text-input" placeholder="Try: Article 21, Minerva Mills, Eclipse, Secularism, Federal" oninput="runGlobalSearch()">
+          <button type="button" class="btn" onclick="runGlobalSearch()">Search</button>
+        </div>
+      </div>
+
+      <div id="global-search-results">
+        <div class="inset-callout"><span class="inset-label">Search Ready</span>Type any constitutional term, Article (e.g., <strong>Art. 14</strong>, <strong>51A</strong>, <strong>300A</strong>), or case name above.</div>
+      </div>`;
+    }
+
+    function renderMainContent() {
+      const container = document.getElementById(`reading-container`);
+      if (!container) return;
+      const view = appState.currentView;
+
+      if (view === `top10`) container.innerHTML = renderTop10View();
+      else if (view === `q4`) container.innerHTML = renderQuestionBank(`4-Mark Short Answer Questions`, `Concise 100–150 word exam answers covering high-frequency CCSU short questions.`, `4 Marks · 100–150 Words Each`, Q4_BANK, `q4`);
+      else if (view === `q10`) container.innerHTML = renderQuestionBank(`10-Mark Medium Answer Questions`, `Focused 250–400 word analytical answers structured with constitutional provisions and leading cases.`, `10 Marks · 250–400 Words Each`, Q10_BANK, `q10`);
+      else if (view === `q20`) container.innerHTML = renderQuestionBank(`20-Mark Long Essay Questions`, `Comprehensive 600–900 word model answers with introduction, doctrines, landmark precedents, and conclusion.`, `20 Marks · 600–900 Words Each`, Q20_BANK, `q20`);
+      else if (view === `cases`) container.innerHTML = renderCasesView();
+      else if (view === `revision`) container.innerHTML = renderRevisionView();
+      else if (view === `bookmarks`) container.innerHTML = renderBookmarksView();
+      else if (view === `search`) container.innerHTML = renderSearchView();
+      else if (view.indexOf(`t`) === 0) container.innerHTML = renderTopicView(view);
+      else container.innerHTML = renderTop10View();
+    }
+
+    function renderAll() {
+      renderSidebarTopics();
+      renderProgressAndCounts();
+      renderMainContent();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadPersistedState();
+      const shell = document.getElementById(`app-shell`);
+      if (shell && appState.sidebarCollapsed && window.innerWidth > 900) {
+        shell.classList.add(`sidebar-collapsed`);
+        const btn = document.getElementById(`menu-toggle-btn`);
+        if (btn) btn.setAttribute(`aria-expanded`, `false`);
+      }
+      setPriorityFilter(appState.priorityFilter || `all`);
+      renderAll();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore if opened standalone
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
